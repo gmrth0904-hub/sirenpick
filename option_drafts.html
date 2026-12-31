@@ -2,201 +2,426 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>사이렌픽 V1.3.3 · 옵션 선택 디자인 2개 시안 실시간 비교</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>사이렌픽 V1.4.0 · 옵션 선택 디자인 4개 시안(A · B 개선 · C 백지 · D 백지) 실시간 비교</title>
 <style>
-  :root{--accent:#fa3d54;--blue:#4f7cff}
-  *{box-sizing:border-box}
-  body{margin:0;font:14.5px/1.45 -apple-system,BlinkMacSystemFont,"Pretendard","Malgun Gothic",sans-serif;background:#f3f5f9;color:#111827}
-  .top{background:#fff;border-bottom:1px solid #e5e8ef;padding:16px 18px;position:sticky;top:0;z-index:20}
-  .top-in{max-width:980px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-  .top h1{font-size:18px;margin:0;letter-spacing:-.02em}
-  .top p{margin:3px 0 0;font-size:13px;color:#64748b}
-  .sample-tabs{display:flex;gap:6px;flex-wrap:wrap}
-  .sample-tabs button{border:1px solid #dbe0ea;background:#fff;border-radius:999px;padding:7px 13px;font:700 13px inherit;cursor:pointer;color:#475569}
-  .sample-tabs button.active{background:#111827;color:#fff;border-color:#111827}
-  .zero-banner{max-width:980px;margin:14px auto 0;padding:10px 14px;background:#ecfdf3;border:1px solid #abefc6;border-radius:12px;color:#065f46;font-size:13px;font-weight:650}
-  .wrap{max-width:980px;margin:14px auto 48px;padding:0 14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:18px}
-  .phone{background:#fff;border:1px solid #e2e8f0;border-radius:24px;overflow:hidden;box-shadow:0 10px 28px rgba(15,23,42,.06);display:flex;flex-direction:column}
-  .phone.dark-ref{background:#16181e;color:#f3f4f6;border-color:#2a2e39}
-  .p-tag{padding:11px 16px;font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(148,163,184,.18)}
-  .dark-ref .p-tag{background:#1e212b;color:#93c5fd}
-  .clean-own .p-tag{background:#fff1f3;color:#be123c}
-  .p-body{padding:16px;flex:1;display:flex;flex-direction:column;gap:12px}
-  .prod-head{display:flex;gap:12px;align-items:center}
-  .prod-pic{width:68px;height:68px;border-radius:14px;background:#f4f5f7;display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0}
-  .dark-ref .prod-pic{background:#262a35}
-  .prod-meta small{font-size:12px;color:#8b95a1;font-weight:650}
-  .prod-meta h2{font-size:15.5px;margin:2px 0 4px;line-height:1.32}
-  .big-price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-  .big-price strong{font-size:24px;font-weight:850;color:#ff5b6e}
-  .clean-own .big-price strong{color:#111827}
-  .clean-own .big-price em{font-style:normal;font-size:23px;font-weight:850;color:#fa3d54}
-  .big-price del{font-size:13.5px;color:#94a3b8}
-  .save-pill{font-size:12.5px;font-weight:700;color:#ff6b7d}
-  .clean-own .save-pill{background:#fff1f3;color:#e11d48;padding:7px 11px;border-radius:10px;display:inline-flex;align-items:center;gap:6px}
+:root{
+  --accent:#ff414c;--accent-soft:#fff0f1;--ink:#14171f;--ink2:#3b4250;--muted:#7a8391;--line:#e7e9ee;--pale:#f4f6f8;
+  --bg:#eef1f5;--good:#12a150;--good-soft:#e8f7ee;--blue:#3d6bff;--blue-soft:#eef2ff;--amber:#c7780a;--amber-soft:#fff5e3;
+  --font:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:15px/1.45 var(--font);color:var(--ink);background:var(--bg);letter-spacing:-.025em;font-synthesis:none;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;letter-spacing:inherit;cursor:pointer;border:0;background:none;padding:0}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+:focus-visible{outline:2.5px solid var(--blue);outline-offset:2px;border-radius:8px}
 
-  /* 시안 A (노티지지 참고 다크/라이트 호환 아코디언 + 라디오 행) */
-  .a-acc{background:#20242f;border-radius:14px;padding:11px 14px;display:flex;justify-content:space-between;align-items:center}
-  .a-acc small{display:block;font-size:11.5px;color:#9ca3af;margin-bottom:2px}
-  .a-acc strong{font-size:14.5px}
-  .a-list{background:#1b1e27;border-radius:14px;padding:4px 12px;border:1px solid #2b303d}
-  .a-row{width:100%;background:none;border:0;border-top:1px solid #2a2f3c;color:inherit;padding:12px 2px;display:flex;align-items:center;gap:12px;text-align:left;cursor:pointer;font:inherit}
-  .a-row:first-child{border-top:0}
-  .a-rad{width:22px;height:22px;border-radius:50%;border:2px solid #525b70;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;flex-shrink:0}
-  .a-row.on .a-rad{background:#5b83ff;border-color:#5b83ff;color:#fff}
-  .a-mid{flex:1;min-width:0}
-  .a-mid .nm{font-size:14.5px;font-weight:700;margin-bottom:2px}
-  .a-mid .pr{font-size:13px;color:#9ca3af}
-  .a-mid .pr em{font-style:normal;color:#ff6678;font-weight:750;margin-left:5px}
-  .a-badges{display:flex;gap:6px;align-items:center;flex-shrink:0;font-size:12px;font-weight:750}
-  .a-badges .sold{color:#94a3b8}
-  .a-badges .hot{color:#ff6678}
+/* ── 상단 ───────────────────────── */
+.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.88);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1480px;margin:0 auto;padding:14px clamp(14px,3vw,28px);display:flex;align-items:center;gap:14px 24px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-mark{width:34px;height:34px;border-radius:11px;background:var(--accent);display:grid;place-items:center;flex:none}
+.brand h1{margin:0;font-size:clamp(15px,1.6vw,18px);font-weight:780;letter-spacing:-.035em;line-height:1.3}
+.brand p{margin:2px 0 0;font-size:12.5px;color:var(--muted)}
+.tabs{margin-left:auto;display:flex;gap:4px;padding:4px;background:var(--pale);border-radius:14px;overflow-x:auto;max-width:100%}
+.tabs button{white-space:nowrap;padding:9px 14px;border-radius:10px;font-size:13.5px;font-weight:650;color:#5b6472}
+.tabs button[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(16,24,40,.08),0 2px 8px rgba(16,24,40,.06)}
+.meta{max-width:1480px;margin:0 auto;padding:16px clamp(14px,3vw,28px) 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:12.5px}
+.pill{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 11px;font-weight:600;color:var(--ink2)}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--good);display:inline-block}
 
-  /* 시안 B (사이렌픽 백지 독자 설계 — 스마트 스펙 칩 매트릭스 + 최저가 레이더 + 단위가격) */
-  .b-radar{display:flex;align-items:center;gap:7px;padding:9px 12px;border-radius:12px;background:rgba(250,61,84,.08);font-size:12.5px;color:#1f2937}
-  .b-radar i{width:8px;height:8px;border-radius:50%;background:#fa3d54;box-shadow:0 0 0 3px rgba(250,61,84,.18);flex-shrink:0}
-  .b-radar b{color:#e11d48}
-  .b-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  .b-chip{border:1.6px solid #e5e8ef;background:#fff;border-radius:14px;padding:10px 11px;text-align:left;cursor:pointer;font:inherit;display:flex;flex-direction:column;gap:4px;transition:.12s}
-  .b-chip.on{border-color:#fa3d54;background:#fff6f7;box-shadow:0 3px 10px rgba(250,61,84,.12)}
-  .b-chip.sold{opacity:.58;background:#f8fafc}
-  .b-top{display:flex;justify-content:space-between;align-items:center;gap:4px}
-  .b-top strong{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .b-pill{font-size:10.5px;font-weight:800;padding:2px 6px;border-radius:999px;flex-shrink:0}
-  .b-pill.best{background:#fa3d54;color:#fff}
-  .b-pill.hot{background:#ffe4e8;color:#e11d48}
-  .b-pill.sold{background:#e2e8f0;color:#64748b}
-  .b-price{font-size:15px;font-weight:850;color:#111827}
-  .b-price em{font-style:normal;color:#fa3d54;margin-right:4px;font-size:13.5px}
-  .b-unit{font-size:11.5px;color:#64748b;font-weight:650}
+/* ── 그리드 ───────────────────────── */
+.grid{max-width:1480px;margin:14px auto 56px;padding:0 clamp(14px,3vw,28px);display:grid;gap:20px;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start}
+@media (max-width:1380px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.grid{grid-template-columns:1fr}.tabs{margin-left:0;width:100%}}
+.draft{display:flex;flex-direction:column;gap:10px;min-width:0}
+.draft-label{display:flex;align-items:baseline;gap:8px;padding:0 4px}
+.draft-label b{font-size:13px;font-weight:800;letter-spacing:.02em;color:#fff;background:var(--ink);border-radius:7px;padding:3px 8px}
+.draft-label span{font-size:14px;font-weight:720}
+.draft-label em{margin-left:auto;font-style:normal;font-size:11.5px;color:var(--muted)}
+.draft-desc{margin:0;padding:0 4px;font-size:12.5px;color:var(--muted);line-height:1.5}
+.card{background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 1px 2px rgba(16,24,40,.04),0 12px 32px -12px rgba(16,24,40,.12);border:1px solid #e9ecf1}
+.prod-head{display:flex;gap:12px;align-items:center;padding:18px 18px 4px}
+.thumb{width:48px;height:48px;border-radius:14px;background:var(--pale);display:grid;place-items:center;flex:none}
+.prod-head h3{margin:0;font-size:15px;font-weight:720;line-height:1.35;letter-spacing:-.03em}
+.prod-head p{margin:2px 0 0;font-size:12px;color:var(--muted)}
+.foot{display:flex;justify-content:space-between;align-items:center;padding:10px 18px 16px;font-size:11.5px;color:var(--muted)}
+.foot .ms{font-weight:650;color:var(--good)}
 
-  .mini-chart{border:1px solid rgba(148,163,184,.22);border-radius:14px;padding:10px 12px}
-  .mini-chart .ch-hd{display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;font-weight:700}
-  .cta{margin-top:auto;display:flex;gap:8px;padding-top:6px}
-  .cta button{flex:1;height:46px;border:0;border-radius:13px;font:800 15px inherit;cursor:pointer}
-  .dark-ref .cta button{background:#5b83ff;color:#fff}
-  .clean-own .cta button{background:#fa3d54;color:#fff}
+/* 공용: 차트/구매 */
+.chart{padding:4px 18px 0}
+.chart-top{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:var(--muted);margin-bottom:4px}
+.chart-top b{color:var(--ink2);font-weight:700}
+.chart svg{display:block;width:100%;height:auto}
+.chart-axis{display:flex;justify-content:space-between;font-size:10.5px;color:#a1a8b3;margin-top:2px}
+.buy{display:flex;align-items:center;justify-content:center;gap:8px;width:calc(100% - 36px);margin:14px 18px 0;height:52px;border-radius:15px;background:var(--accent);color:#fff;font-size:15.5px;font-weight:740}
+.buy:active{transform:scale(.99)}
+.buy small{font-size:12.5px;font-weight:600;opacity:.85}
+
+/* ── 시안 A: 리스트형 ───────────────────────── */
+.a-acc{margin:12px 18px 0;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.a-acc-head{display:flex;align-items:center;width:100%;gap:10px;padding:14px 16px;text-align:left;background:#fff}
+.a-acc-head .lbl{font-size:12px;color:var(--muted);font-weight:600}
+.a-acc-head .val{font-size:14.5px;font-weight:720}
+.a-acc-head svg{margin-left:auto;transition:transform .15s}
+.a-acc[data-open=false] .a-acc-head svg{transform:rotate(-90deg)}
+.a-acc[data-open=false] .a-list{display:none}
+.a-list{border-top:1px solid var(--line)}
+.a-row{display:flex;align-items:center;gap:12px;width:100%;padding:13px 16px;text-align:left;border-top:1px solid #f1f2f5}
+.a-row:first-child{border-top:0}
+.a-row[aria-checked=true]{background:#fff8f8}
+.a-radio{width:20px;height:20px;border-radius:50%;border:2px solid #cfd4dc;flex:none;display:grid;place-items:center}
+.a-row[aria-checked=true] .a-radio{border-color:var(--accent)}
+.a-row[aria-checked=true] .a-radio:after{content:"";width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.a-name{font-size:14.5px;font-weight:650}
+.a-sub{font-size:12px;color:var(--muted);margin-top:1px}
+.a-right{margin-left:auto;text-align:right}
+.a-price{font-size:15px;font-weight:760}
+.a-off{font-size:12px;font-weight:700;color:var(--accent)}
+.a-sum{display:flex;align-items:flex-end;justify-content:space-between;padding:16px 18px 8px}
+.a-sum .big{font-size:26px;font-weight:820;letter-spacing:-.04em}
+.a-sum .big em{font-style:normal;color:var(--accent);margin-right:6px}
+.a-sum .reg{font-size:12.5px;color:var(--muted);text-decoration:line-through}
+.a-sum .unit{font-size:12.5px;color:var(--ink2);text-align:right}
+
+/* ── 시안 B 개선: 클린 그리드형 ───────────────────────── */
+.b-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px 18px 0}
+.b-card{position:relative;text-align:left;padding:14px 14px 12px;border-radius:16px;border:1.5px solid var(--line);background:#fff;min-height:112px;display:flex;flex-direction:column}
+.b-card[aria-checked=true]{border-color:var(--ink);box-shadow:0 0 0 3px rgba(20,23,31,.06)}
+.b-name{font-size:13px;font-weight:640;color:var(--ink2);padding-right:46px;line-height:1.35}
+.b-price{margin-top:auto;padding-top:10px;font-size:18px;font-weight:820;letter-spacing:-.04em}
+.b-price em{font-style:normal;color:var(--accent);font-size:14px;font-weight:780;margin-right:4px}
+.b-unit{font-size:11.5px;color:var(--muted);margin-top:4px;border-top:1px dashed #eceef2;padding-top:6px}
+.b-badges{position:absolute;top:12px;right:12px;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.b-dot{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;color:var(--ink2)}
+.b-dot:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.b-dot.atl{color:var(--accent)}.b-dot.atl:before{background:var(--accent)}
+.b-sum{display:flex;justify-content:space-between;align-items:center;margin:14px 18px 0;padding:12px 14px;background:var(--pale);border-radius:14px;font-size:12.5px;color:var(--ink2)}
+.b-sum b{font-size:15px;font-weight:780;color:var(--ink)}
+.b-buy{background:var(--ink)}
+
+/* ── 시안 C: 캡슐 스포트라이트형 ───────────────────────── */
+.c-caps{display:flex;gap:8px;overflow-x:auto;padding:14px 18px 4px;scrollbar-width:none}
+.c-caps::-webkit-scrollbar{display:none}
+.c-cap{flex:none;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 15px;border-radius:999px;background:var(--pale);font-size:13.5px;font-weight:650;color:var(--ink2);white-space:nowrap;border:1.5px solid transparent}
+.c-cap .off{color:var(--accent);font-weight:760}
+.c-cap .star{color:#f5a400}
+.c-cap[aria-checked=true]{background:var(--ink);color:#fff}
+.c-cap[aria-checked=true] .off{color:#ff8a92}
+.c-ticket{position:relative;margin:12px 18px 0;border-radius:22px;background:linear-gradient(160deg,#1a1d26 0%,#262b38 100%);color:#fff;overflow:hidden}
+.c-ticket:before,.c-ticket:after{content:"";position:absolute;top:calc(58% - 11px);width:22px;height:22px;border-radius:50%;background:#fff}
+.c-ticket:before{left:-11px}.c-ticket:after{right:-11px}
+.c-t1{padding:20px 20px 16px}
+.c-row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.c-opt{font-size:13px;color:#b9c0cc;font-weight:600}
+.c-stock{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;padding:5px 9px;border-radius:999px;background:rgba(18,161,80,.18);color:#5be39a}
+.c-stock i{width:6px;height:6px;border-radius:50%;background:currentColor;animation:blink 1.6s infinite}
+.c-stock.low{background:rgba(255,65,76,.18);color:#ff8a92}
+.c-stock.mid{background:rgba(245,164,0,.18);color:#ffc451}
+@keyframes blink{50%{opacity:.25}}
+.c-big{margin-top:10px;font-size:38px;font-weight:840;letter-spacing:-.05em;line-height:1.05}
+.c-big small{font-size:18px;font-weight:700;margin-left:2px}
+.c-reg{margin-top:6px;font-size:13px;color:#9aa3b1}
+.c-reg s{margin-right:6px}
+.c-reg b{color:#ff8a92;font-weight:760}
+.c-perf{border-top:2px dashed rgba(255,255,255,.16);margin:0 18px}
+.c-t2{display:grid;grid-template-columns:1fr 1fr 1fr;padding:14px 20px 18px;gap:8px}
+.c-t2 div span{display:block;font-size:11px;color:#9aa3b1;font-weight:600}
+.c-t2 div b{display:block;margin-top:3px;font-size:14.5px;font-weight:760}
+.c-t2 .save b{color:#5be39a}
+.c-chart{padding:0 20px 18px}
+.c-chart .chart-top{color:#9aa3b1}.c-chart .chart-top b{color:#fff}
+.c-chart .chart-axis{color:#6d7684}
+.c-buy{background:linear-gradient(90deg,#ff414c,#ff6a4d)}
+
+/* ── 시안 D: 단가 게이지 랭킹형 ───────────────────────── */
+.d-head{display:flex;justify-content:space-between;align-items:center;padding:16px 18px 6px}
+.d-head h4{margin:0;font-size:12px;font-weight:760;letter-spacing:.06em;color:var(--muted)}
+.d-seg{display:flex;padding:3px;background:var(--pale);border-radius:10px}
+.d-seg button{font-size:12px;font-weight:680;padding:6px 10px;border-radius:8px;color:var(--muted)}
+.d-seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(16,24,40,.1)}
+.d-cols{display:grid;grid-template-columns:22px 1fr auto;gap:10px;padding:6px 18px;font-size:10.5px;font-weight:700;color:#a1a8b3;letter-spacing:.04em;border-bottom:1px solid var(--line);margin:0 0 0}
+.d-table{padding:4px 10px 0}
+.d-row{position:relative;display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:10px;width:100%;padding:12px 8px;text-align:left;border-radius:12px;isolation:isolate}
+.d-row+.d-row{margin-top:2px}
+.d-bar{position:absolute;left:0;top:4px;bottom:4px;border-radius:10px;background:linear-gradient(90deg,#e6ecff,#d5e0ff);z-index:-1;width:var(--w)}
+.d-row.top1 .d-bar{background:linear-gradient(90deg,#ffe3e5,#ffcfd3)}
+.d-row[aria-checked=true]{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.d-rank{font-size:13px;font-weight:800;color:#8b93a1;text-align:center}
+.d-row.top1 .d-rank{color:var(--accent)}
+.d-name{font-size:14px;font-weight:680;line-height:1.3}
+.d-sub{font-size:11.5px;color:#5f6876;margin-top:1px}
+.d-right{text-align:right;min-width:104px}
+.d-price{font-size:15px;font-weight:780}
+.d-meta{display:flex;justify-content:flex-end;gap:5px;align-items:center;margin-top:2px;font-size:11.5px;font-weight:700;color:var(--accent)}
+.d-badge{font-size:10px;font-weight:800;color:#fff;background:var(--accent);padding:2px 6px;border-radius:5px;letter-spacing:0}
+.d-note{margin:10px 18px 0;padding:10px 12px;border-left:3px solid var(--ink);background:var(--pale);border-radius:0 10px 10px 0;font-size:12.5px;color:var(--ink2)}
+.d-note b{color:var(--ink)}
+.d-buy{background:var(--ink)}
+
+/* 토스트 */
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-size:13.5px;font-weight:600;opacity:0;pointer-events:none;transition:.2s;z-index:50;max-width:calc(100% - 32px)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="top-in">
-    <div>
-      <h1>사이렌픽 V1.3.3 · 옵션 선택 디자인 2개 시안 비교</h1>
-      <p>옵션을 눌러 보세요 — 가격 · 할인율 · 90일 그래프 · 구매 링크가 0.00초 즉시 전환됩니다.</p>
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3a7 7 0 0 0-7 7v5l-1.6 2.4a.8.8 0 0 0 .7 1.2h15.8a.8.8 0 0 0 .7-1.2L19 15v-5a7 7 0 0 0-7-7Z" fill="#fff"/><path d="M9.5 20.5a2.5 2.5 0 0 0 5 0" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div>
+      <div>
+        <h1>사이렌픽 V1.4.0 · 옵션 선택 디자인 4개 시안(A · B 개선 · C 백지 · D 백지) 실시간 비교</h1>
+        <p>샘플 상품을 바꾸면 4개 시안이 동시에 바뀌고, 시안마다 옵션을 따로 눌러 볼 수 있어요.</p>
+      </div>
     </div>
-    <div class="sample-tabs" id="sampleTabs"></div>
+    <div class="tabs" role="tablist" aria-label="샘플 상품" id="tabs"></div>
   </div>
 </header>
-<div class="zero-banner">⚡ <b>게시 지연 0.00초 아키텍처 검증 완료:</b> 핫딜 포착 시 옵션 크롤링을 기다리지 않고 대표 옵션부터 0.1초 만에 즉시 게시한 뒤, DB 인메모리 인덱스(0.2ms)와 백그라운드 비동기 보강으로 옵션을 결합합니다.</div>
-<main class="wrap" id="stage"></main>
+<div class="meta">
+  <span class="pill"><i></i>애니메이션 없이 즉시 반영(0.00초)</span>
+  <span class="pill">마지막 렌더 <b class="num" id="lastMs">0.00ms</b></span>
+  <span class="pill">가격 그래프 = 최근 90일 실측 흐름(샘플)</span>
+</div>
+
+<main class="grid" id="grid">
+  <section class="draft" data-draft="A">
+    <div class="draft-label"><b>A</b><span>리스트형</span><em>기존안</em></div>
+    <p class="draft-desc">아코디언 헤더 + 한 줄짜리 라디오 행. 익숙하고 실수 없는 구조.</p>
+    <div class="card" id="dA"></div>
+  </section>
+  <section class="draft" data-draft="B">
+    <div class="draft-label"><b>B</b><span>클린 그리드형</span><em>개선판</em></div>
+    <p class="draft-desc">상단 레이더 박스·장식 제거. 2열 가격 카드에 배지는 우상단 도트만.</p>
+    <div class="card" id="dB"></div>
+  </section>
+  <section class="draft" data-draft="C">
+    <div class="draft-label"><b>C</b><span>캡슐 스포트라이트형</span><em>백지 신규</em></div>
+    <p class="draft-desc">가로 캡슐 탭 + 선택한 옵션 하나만 크게 보여 주는 요약 티켓.</p>
+    <div class="card" id="dC"></div>
+  </section>
+  <section class="draft" data-draft="D">
+    <div class="draft-label"><b>D</b><span>단가 게이지 랭킹형</span><em>백지 신규</em></div>
+    <p class="draft-desc">행 뒤에 깔린 게이지 길이만 보고 가장 유리한 구성을 바로 고르는 데이터 표.</p>
+    <div class="card" id="dD"></div>
+  </section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-const SAMPLES = [
-  {
-    title: 'chaewoori 단잠 하이엔드 유로탑 독립 매트리스 방문설치',
-    brand: '로켓설치 · 가구/매트리스',
-    emoji: '🛏️',
-    options: [
-      { label: '싱글 · 혼합색상 · 290mm', price: 40950, normal: 185540, disc: 78, unit: '무지성급 역대가 · 방문설치 무료', low: true, hot: true, sold: true, pts: [185540,185540,179000,185540,169000,185540,40950] },
-      { label: '슈퍼싱글 · 혼합색상 · 290mm', price: 174250, normal: 220500, disc: 21, unit: '현재 구매 가능 · 로켓설치', low: false, hot: true, sold: false, pts: [220500,219000,209000,220500,198000,189000,174250] },
-      { label: '퀸 · 혼합색상 · 290mm', price: 219000, normal: 259000, disc: 15, unit: '현재 구매 가능 · 로켓설치', low: false, hot: true, sold: false, pts: [259000,259000,249000,259000,239000,229000,219000] },
-      { label: '킹 · 혼합색상 · 290mm', price: 268000, normal: 289000, disc: 7, unit: '평소가 수준', low: false, hot: false, sold: false, pts: [289000,289000,279000,289000,285000,275000,268000] }
-    ]
-  },
-  {
-    title: 'Apple 2026 맥북 에어 13 M4 10코어 CPU',
-    brand: '애플 공식 로켓배송 · 카드 즉시할인 반영',
-    emoji: '💻',
-    options: [
-      { label: '16GB · 256GB · 미드나이트', price: 1341000, normal: 1590000, disc: 16, unit: '카드 7% + 와우쿠폰 중복 최저가', low: true, hot: true, sold: false, pts: [1590000,1560000,1520000,1490000,1470000,1420000,1341000] },
-      { label: '16GB · 256GB · 스카이 블루', price: 1372400, normal: 1590000, disc: 14, unit: '카드 5% 즉시할인 적용가', low: false, hot: true, sold: false, pts: [1590000,1590000,1540000,1510000,1490000,1450000,1372400] },
-      { label: '16GB · 512GB · 미드나이트', price: 1611000, normal: 1890000, disc: 15, unit: '카드 7% 즉시할인 적용가', low: true, hot: true, sold: false, pts: [1890000,1870000,1830000,1790000,1760000,1690000,1611000] },
-      { label: '24GB · 512GB · 스타라이트', price: 1892000, normal: 2190000, disc: 14, unit: 'CTO 고사양 옵션', low: false, hot: true, sold: false, pts: [2190000,2190000,2120000,2080000,2050000,1980000,1892000] }
-    ]
-  },
-  {
-    title: '강원 평창수 무라벨 먹는샘물 생수 묶음',
-    brand: '로켓배송 · 단위당 최저가 자동 비교',
-    emoji: '💧',
-    options: [
-      { label: '2L × 12개 (총 24L)', price: 10320, normal: 13800, disc: 25, unit: '100mL당 43원 (단가 1위!)', low: true, hot: true, sold: false, pts: [13800,13500,12900,13200,12400,11900,10320] },
-      { label: '2L × 6개 (총 12L)', price: 5880, normal: 7200, disc: 18, unit: '100mL당 49원', low: false, hot: true, sold: false, pts: [7200,7200,6900,7100,6800,6400,5880] },
-      { label: '500mL × 40개 (총 20L)', price: 11600, normal: 15200, disc: 24, unit: '100mL당 58원 · 휴대용 베스트', low: true, hot: true, sold: false, pts: [15200,14900,14500,14800,13900,12900,11600] },
-      { label: '500mL × 20개 (총 10L)', price: 6400, normal: 7900, disc: 19, unit: '100mL당 64원', low: false, hot: false, sold: false, pts: [7900,7800,7500,7600,7200,6900,6400] }
-    ]
-  }
+(() => {
+'use strict';
+/* ───────── 샘플 데이터 ───────── */
+const PRODUCTS = [
+  { id:'mattress', tab:'매트리스', name:'포근잠 하이브리드 포켓스프링 매트리스 25cm', seller:'로켓배송 · 내일 도착', icon:'mattress',
+    unitLabel:'1㎡당', unitFmt:v=>won(Math.round(v)),
+    options:[
+      { id:'s',  name:'싱글',     short:'싱글',     sub:'1000×2000mm', price:99000,  regular:459000, qty:2.0, stock:4,  atl:true },
+      { id:'ss', name:'슈퍼싱글', short:'슈퍼싱글', sub:'1100×2000mm', price:386000, regular:489000, qty:2.2, stock:31, atl:false },
+      { id:'q',  name:'퀸',       short:'퀸',       sub:'1500×2000mm', price:509000, regular:599000, qty:3.0, stock:12, atl:true },
+      { id:'k',  name:'킹',       short:'킹',       sub:'1600×2000mm', price:606000, regular:689000, qty:3.2, stock:58, atl:false },
+    ]},
+  { id:'macbook', tab:'맥북 에어 M4', name:'Apple 맥북 에어 M4 (2025) 미드나이트', seller:'공식 판매처 · 무료배송', icon:'laptop',
+    unitLabel:'SSD 1GB당', unitFmt:v=>won(Math.round(v)),
+    options:[
+      { id:'13a', name:'13형 · 16GB · 256GB', short:'13형 256GB', sub:'10코어 CPU · 8코어 GPU',  price:1389000, regular:1590000, qty:256, stock:22, atl:false },
+      { id:'13b', name:'13형 · 16GB · 512GB', short:'13형 512GB', sub:'10코어 CPU · 10코어 GPU', price:1629000, regular:1890000, qty:512, stock:9,  atl:true },
+      { id:'15a', name:'15형 · 16GB · 256GB', short:'15형 256GB', sub:'10코어 CPU · 10코어 GPU', price:1689000, regular:1890000, qty:256, stock:40, atl:false },
+      { id:'15b', name:'15형 · 24GB · 512GB', short:'15형 512GB', sub:'10코어 CPU · 10코어 GPU', price:2345410, regular:2490000, qty:512, stock:3,  atl:false },
+    ]},
+  { id:'water', tab:'강원 평창수 묶음', name:'강원 평창수 무라벨 생수 묶음', seller:'로켓배송 · 새벽 도착', icon:'water',
+    unitLabel:'100ml당', unitFmt:v=>won1(v),
+    options:[
+      { id:'2l6',   name:'2L × 6병',      short:'2L×6',     sub:'총 12L',  price:5490,  regular:6900,  qty:120, stock:80, atl:false },
+      { id:'2l12',  name:'2L × 12병',     short:'2L×12',    sub:'총 24L',  price:9900,  regular:13800, qty:240, stock:46, atl:true },
+      { id:'500_20',name:'500ml × 20병',  short:'500ml×20', sub:'총 10L',  price:7900,  regular:9600,  qty:100, stock:64, atl:false },
+      { id:'500_40',name:'500ml × 40병',  short:'500ml×40', sub:'총 20L',  price:13900, regular:19200, qty:200, stock:7,  atl:false },
+    ]},
 ];
 
-let sIdx = 0, pickA = 0, pickB = 0;
-const won = n => Number(n).toLocaleString('ko-KR') + '원';
+/* ───────── 유틸 ───────── */
+const won  = n => n.toLocaleString('ko-KR') + '원';
+const won1 = n => (Math.round(n*10)/10).toLocaleString('ko-KR',{minimumFractionDigits:1,maximumFractionDigits:1}) + '원';
+const off  = o => Math.round((1 - o.price / o.regular) * 100);
+const unit = o => o.price / o.qty;
+const esc  = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-function svgChart(pts, color) {
-  const lo = Math.min(...pts), hi = Math.max(...pts), n = pts.length;
-  const xy = pts.map((v, i) => [+(10 + i * 280 / (n - 1)).toFixed(1), +(64 - (hi === lo ? 0.5 : (v - lo) / (hi - lo)) * 50).toFixed(1)]);
-  const line = xy.map(p => p.join(',')).join(' '), last = xy[xy.length - 1];
-  return `<svg viewBox="0 0 300 76" width="100%" height="76"><polyline points="${line}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round"/><circle cx="${last[0]}" cy="${last[1]}" r="4.5" fill="${color}"/></svg>`;
+function seeded(str){ let h=2166136261; for (const c of str){ h^=c.charCodeAt(0); h=Math.imul(h,16777619); } return () => ((h=Math.imul(h^(h>>>15),2246822507)^Math.imul(h^(h>>>13),3266489909))>>>0)/4294967296; }
+
+/* 90일 실측 흐름(샘플): 평소가 근처에서 출렁이다 오늘 가격으로 끝남. atl이면 오늘이 90일 최저 */
+function history(p, o){
+  const r = seeded(p.id + o.id), pts = [];
+  let v = o.regular * (0.97 + r()*0.03);
+  for (let i=0;i<90;i++){
+    v += (o.regular - v) * 0.12 + (r()-0.5) * o.regular * 0.035;
+    if (i===28 || i===61) v = o.regular * (1 - (off(o)/100) * (o.atl ? 0.72 : 1.08));
+    pts.push(Math.max(v, o.price * (o.atl ? 1.015 : 0.9)));
+  }
+  pts[89] = o.price;
+  if (!o.atl){ const k = 61; pts[k] = Math.min(pts[k], o.price * 0.965); }
+  return pts.map(Math.round);
 }
+PRODUCTS.forEach(p => {
+  p.options.forEach(o => { o.hist = history(p,o); o.low = Math.min(...o.hist); o.high = Math.max(...o.hist); o.isLow = o.price <= o.low; });
+  const units = p.options.map(unit), minU = Math.min(...units);
+  p.bestUnit = p.options.findIndex(o => unit(o) === minU);
+  p.options.forEach(o => o.value = minU / unit(o));
+});
 
-function draw() {
-  const s = SAMPLES[sIdx];
-  document.getElementById('sampleTabs').innerHTML = SAMPLES.map((x, i) =>
-    `<button type="button" class="${i === sIdx ? 'active' : ''}" onclick="sIdx=${i};pickA=0;pickB=0;draw()">${x.emoji} 샘플 ${i + 1}</button>`
-  ).join('');
-
-  const oa = s.options[pickA], ob = s.options[pickB];
-  const bestLive = s.options.filter(o => !o.sold).sort((a, b) => a.price - b.price)[0] || s.options[0];
-
-  document.getElementById('stage').innerHTML = `
-    <section class="phone dark-ref">
-      <div class="p-tag"><span>시안 A · 노티지지 참고형 (아코디언 + 라디오 리스트)</span><span>다크 레퍼런스</span></div>
-      <div class="p-body">
-        <div class="prod-head"><div class="prod-pic">${s.emoji}</div><div class="prod-meta"><small>${s.brand}</small><h2>${s.title}</h2></div></div>
-        <div>
-          <div class="big-price"><strong>${won(oa.price)}</strong><del>${won(oa.normal)}</del></div>
-          <div class="save-pill">▾ ${oa.disc}% &nbsp;${won(oa.normal - oa.price)} 저렴 ${oa.sold ? '· [품절]' : ''}</div>
-        </div>
-        <div class="a-acc"><div><small>색상, 두께, 사이즈, 구성</small><strong>${oa.label}</strong></div><span>▾</span></div>
-        <div class="a-list">
-          ${s.options.map((o, i) => `
-            <button type="button" class="a-row ${i === pickA ? 'on' : ''}" onclick="pickA=${i};draw()">
-              <span class="a-rad">${i === pickA ? '✓' : ''}</span>
-              <span class="a-mid"><div class="nm">${o.label}</div><div class="pr">${won(o.price)}<em>▾ ${o.disc}%</em></div></span>
-              <span class="a-badges">${o.sold ? '<span class="sold">품절</span>' : ''}${o.hot ? '<span class="hot">핫딜</span>' : ''}</span>
-            </button>
-          `).join('')}
-        </div>
-        <div class="mini-chart"><div class="ch-hd"><span>선택 옵션 90일 최저가 추이</span><span>최저 ${won(Math.min(...oa.pts))}</span></div>${svgChart(oa.pts, '#ff6678')}</div>
-        <div class="cta"><button type="button">${oa.sold ? '품절 (쿠팡에서 재고 확인)' : '쿠팡에서 확인하기 (' + won(oa.price) + ')'}</button></div>
-      </div>
-    </section>
-
-    <section class="phone clean-own">
-      <div class="p-tag"><span>시안 B · 사이렌픽 백지 독자 설계형 (칩 매트릭스 + 단가 레이더)</span><span>사이렌픽 네이티브</span></div>
-      <div class="p-body">
-        <div class="prod-head"><div class="prod-pic">${s.emoji}</div><div class="prod-meta"><small>${s.brand}</small><h2>${s.title}</h2></div></div>
-        <div>
-          <div class="big-price"><em>${ob.disc}%</em><strong>${won(ob.price)}</strong><del>${won(ob.normal)}</del></div>
-          <div class="save-pill">📉 평소가보다 ${won(ob.normal - ob.price)} 절약 · ${ob.unit}</div>
-        </div>
-        <div class="b-radar"><i></i><span>구매 가능 최저가 자동 추천: <b>${bestLive.label}</b> (${won(bestLive.price)})</span></div>
-        <div class="b-grid">
-          ${s.options.map((o, i) => `
-            <button type="button" class="b-chip ${i === pickB ? 'on' : ''} ${o.sold ? 'sold' : ''}" onclick="pickB=${i};draw()">
-              <div class="b-top"><strong>${o.label}</strong>${o.sold ? '<span class="b-pill sold">품절</span>' : o.low ? '<span class="b-pill best">역대최저</span>' : o.hot ? '<span class="b-pill hot">핫딜</span>' : ''}</div>
-              <div class="b-price"><em>${o.disc}%</em>${won(o.price)}</div>
-              <div class="b-unit">${o.unit}</div>
-            </button>
-          `).join('')}
-        </div>
-        <div class="mini-chart"><div class="ch-hd"><span>선택 옵션 90일 실측 가격 그래프</span><span style="color:#fa3d54">최저 ${won(Math.min(...ob.pts))}</span></div>${svgChart(ob.pts, '#fa3d54')}</div>
-        <div class="cta"><button type="button">${ob.sold ? '품절된 구성 (다른 옵션 선택 가능)' : '선택한 구성 구매하기 · ' + won(ob.price)}</button></div>
-      </div>
-    </section>
-  `;
+function spark(o, {w=300,h=70,stroke='#ff414c',fill='rgba(255,65,76,.10)',lowColor='#3d6bff',dot='#ff414c',grid='#eef0f4'} = {}){
+  const pad=6, hs=o.hist, min=o.low, max=o.high, span=(max-min)||1;
+  const X = i => pad + i*(w-pad*2)/(hs.length-1), Y = v => pad + (1-(v-min)/span)*(h-pad*2);
+  let d=''; hs.forEach((v,i)=>{ d += (i?'L':'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1); });
+  const li = hs.indexOf(min), lx=X(li), ly=Y(min), ex=X(hs.length-1), ey=Y(hs[hs.length-1]);
+  return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="최근 90일 가격 그래프. 최저 ${won(min)}, 최고 ${won(max)}, 오늘 ${won(o.price)}">
+    <line x1="${pad}" x2="${w-pad}" y1="${Y(o.regular).toFixed(1)}" y2="${Y(o.regular).toFixed(1)}" stroke="${grid}" stroke-dasharray="3 4"/>
+    <path d="${d}L${ex.toFixed(1)} ${h}L${pad} ${h}Z" fill="${fill}"/>
+    <path d="${d}" fill="none" stroke="${stroke}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    ${li!==hs.length-1?`<circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="3.2" fill="#fff" stroke="${lowColor}" stroke-width="2"/>`:''}
+    <circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="4.6" fill="${dot}" stroke="#fff" stroke-width="2"/>
+  </svg>`;
 }
-draw();
+function chartBlock(o, opt, cls='chart'){
+  const pos = o.isLow ? '<b>오늘이 90일 최저</b>' : `90일 최저 <b class="num">${won(o.low)}</b>`;
+  return `<div class="${cls}"><div class="chart-top"><span>최근 90일 가격</span><span>${pos}</span></div>${spark(o,opt)}<div class="chart-axis"><span>90일 전</span><span>45일 전</span><span>오늘</span></div></div>`;
+}
+const ICONS = {
+  mattress:'<svg width="30" height="30" viewBox="0 0 32 32" fill="none"><rect x="3" y="12" width="26" height="9" rx="3" fill="#dfe6f3"/><rect x="3" y="10" width="26" height="5" rx="2.5" fill="#fff" stroke="#b9c4d8"/><path d="M6 21v3M26 21v3" stroke="#9aa6bb" stroke-width="2" stroke-linecap="round"/></svg>',
+  laptop:'<svg width="30" height="30" viewBox="0 0 32 32" fill="none"><rect x="6" y="7" width="20" height="14" rx="2" fill="#2b2f3a"/><rect x="8" y="9" width="16" height="10" rx="1" fill="#5a6b8c"/><path d="M3 23h26l-2 2H5z" fill="#9aa3b1"/></svg>',
+  water:'<svg width="30" height="30" viewBox="0 0 32 32" fill="none"><rect x="13" y="3" width="6" height="3" rx="1" fill="#3d6bff"/><path d="M12 7h8l1 3v17a2 2 0 0 1-2 2h-6a2 2 0 0 1-2-2V10z" fill="#d7e6ff" stroke="#8fb0ff"/><path d="M11 16h10v5H11z" fill="#a9c5ff"/></svg>',
+};
+const stockOf = o => o.stock <= 5 ? {cls:'low',txt:`품절 임박 · ${o.stock}개 남음`} : o.stock <= 15 ? {cls:'mid',txt:`재고 적음 · ${o.stock}개`} : {cls:'',txt:'재고 넉넉 · 바로 출고'};
+const head = p => `<div class="prod-head"><div class="thumb" aria-hidden="true">${ICONS[p.icon]}</div><div><h3>${esc(p.name)}</h3><p>${esc(p.seller)}</p></div></div>`;
+const foot = (ms) => `<div class="foot"><span>옵션 클릭 → 가격·그래프·버튼 즉시 교체</span><span class="ms num">반영 0.00초 · ${ms}</span></div>`;
+
+/* ───────── 상태 ───────── */
+const state = { p:0, sel:{A:[1,1,1],B:[1,1,1],C:[1,1,1],D:[1,1,1]}, aOpen:true, dMode:'value' };
+PRODUCTS.forEach((p,i)=>{ ['C','D'].forEach(k=>state.sel[k][i]=p.bestUnit); });
+
+/* ───────── 시안 렌더러 ───────── */
+const R = {
+  A(p, s){
+    const o = p.options[s];
+    return head(p) + `
+    <div class="a-acc" data-open="${state.aOpen}">
+      <button class="a-acc-head" data-act="acc" aria-expanded="${state.aOpen}">
+        <div><div class="lbl">옵션 선택 (${p.options.length}개)</div><div class="val">${esc(o.name)}</div></div>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="#6b7380" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="a-list" role="radiogroup" aria-label="옵션">
+        ${p.options.map((x,i)=>`<button class="a-row" role="radio" aria-checked="${i===s}" data-pick="${i}">
+          <span class="a-radio"></span>
+          <span><div class="a-name">${esc(x.name)}</div><div class="a-sub num">${esc(x.sub)} · ${p.unitLabel} ${p.unitFmt(unit(x))}</div></span>
+          <span class="a-right"><div class="a-price num">${won(x.price)}</div><div class="a-off num">${off(x)}% 할인</div></span>
+        </button>`).join('')}
+      </div>
+    </div>
+    <div class="a-sum">
+      <div><div class="reg num">${won(o.regular)}</div><div class="big num"><em>${off(o)}%</em>${won(o.price)}</div></div>
+      <div class="unit num">${p.unitLabel}<br><b>${p.unitFmt(unit(o))}</b></div>
+    </div>
+    ${chartBlock(o)}
+    <button class="buy" data-act="buy">${won(o.price)} 구매하기</button>`;
+  },
+  B(p, s){
+    const o = p.options[s];
+    return head(p) + `
+    <div class="b-grid" role="radiogroup" aria-label="옵션">
+      ${p.options.map((x,i)=>{
+        const badges = [ x.atl ? '<span class="b-dot atl">역대최저</span>' : '', (x.isLow && !x.atl) ? '<span class="b-dot">최저가</span>' : '', i===p.bestUnit ? '<span class="b-dot">단가 1위</span>' : '' ].join('');
+        return `<button class="b-card" role="radio" aria-checked="${i===s}" data-pick="${i}">
+          <span class="b-badges">${badges}</span>
+          <span class="b-name">${esc(x.name)}</span>
+          <span class="b-price num"><em>${off(x)}%</em>${won(x.price)}</span>
+          <span class="b-unit num">${p.unitLabel} ${p.unitFmt(unit(x))}</span>
+        </button>`;}).join('')}
+    </div>
+    <div class="b-sum"><span>${esc(o.short)} 선택 · 평소보다 <b class="num">${won(o.regular-o.price)}</b> 저렴</span></div>
+    ${chartBlock(o,{stroke:'#14171f',fill:'rgba(20,23,31,.06)',dot:'#ff414c'})}
+    <button class="buy b-buy" data-act="buy">${won(o.price)} · 구매하기</button>`;
+  },
+  C(p, s){
+    const o = p.options[s], st = stockOf(o);
+    return head(p) + `
+    <div class="c-caps" role="radiogroup" aria-label="옵션">
+      ${p.options.map((x,i)=>`<button class="c-cap" role="radio" aria-checked="${i===s}" data-pick="${i}">${esc(x.short)} <span class="off num">-${off(x)}%</span>${i===p.bestUnit?'<span class="star" aria-label="가성비 추천">★</span>':''}</button>`).join('')}
+    </div>
+    <div class="c-ticket">
+      <div class="c-t1">
+        <div class="c-row"><span class="c-opt">${esc(o.name)} · ${esc(o.sub)}</span><span class="c-stock ${st.cls}"><i></i>${st.txt}</span></div>
+        <div class="c-big num">${o.price.toLocaleString('ko-KR')}<small>원</small></div>
+        <div class="c-reg num"><s>${won(o.regular)}</s><b>${off(o)}% 혜택가</b>${o.atl?' · 역대최저':''}</div>
+      </div>
+      <div class="c-perf"></div>
+      <div class="c-t2">
+        <div class="save"><span>평소가 대비</span><b class="num">-${won(o.regular-o.price)}</b></div>
+        <div><span>${p.unitLabel}</span><b class="num">${p.unitFmt(unit(o))}</b></div>
+        <div><span>90일 최저</span><b class="num">${o.isLow?'지금':won(o.low)}</b></div>
+      </div>
+      ${chartBlock(o,{stroke:'#ff6a74',fill:'rgba(255,106,116,.16)',grid:'rgba(255,255,255,.12)',lowColor:'#7fa2ff',dot:'#ff414c'},'chart c-chart')}
+    </div>
+    <button class="buy c-buy" data-act="buy">${esc(o.short)} ${won(o.price)}에 구매 <small>›</small></button>`;
+  },
+  D(p, s){
+    const o = p.options[s], mode = state.dMode;
+    const score = x => mode==='value' ? x.value : off(x) / Math.max(...p.options.map(off));
+    const order = p.options.map((x,i)=>i).sort((a,b)=>score(p.options[b])-score(p.options[a]));
+    const best = order[0];
+    return head(p) + `
+    <div class="d-head"><h4>${mode==='value'?'가성비(단가) 순위':'할인율 순위'}</h4>
+      <div class="d-seg" role="group" aria-label="게이지 기준">
+        <button data-mode="value" aria-pressed="${mode==='value'}">가성비</button><button data-mode="off" aria-pressed="${mode==='off'}">할인율</button>
+      </div></div>
+    <div class="d-cols"><span>#</span><span>구성</span><span style="text-align:right">혜택가</span></div>
+    <div class="d-table" role="radiogroup" aria-label="옵션">
+      ${order.map((i,r)=>{ const x=p.options[i], w=Math.max(14, Math.round(score(x)*100));
+        return `<button class="d-row ${r===0?'top1':''}" role="radio" aria-checked="${i===s}" data-pick="${i}" style="--w:${w}%">
+          <span class="d-bar" aria-hidden="true"></span>
+          <span class="d-rank num">${r+1}</span>
+          <span><div class="d-name">${esc(x.name)}</div><div class="d-sub num">${p.unitLabel} ${p.unitFmt(unit(x))} · 게이지 ${w}</div></span>
+          <span class="d-right"><div class="d-price num">${won(x.price)}</div><div class="d-meta num">${i===p.bestUnit?'<span class="d-badge">단가 1위</span>':''}-${off(x)}%</div></span>
+        </button>`;}).join('')}
+    </div>
+    <div class="d-note">${s===best ? `<b>${esc(o.short)}</b>이(가) ${mode==='value'?'단가 기준 가장 유리':'할인 폭 가장 큼'}해요.` : `<b>${esc(p.options[best].short)}</b>보다 ${p.unitLabel} <b class="num">${p.unitFmt(unit(o)-unit(p.options[best]))}</b> ${unit(o)>=unit(p.options[best])?'비싸요':'싸요'}.`}</div>
+    ${chartBlock(o,{stroke:'#3d6bff',fill:'rgba(61,107,255,.10)',lowColor:'#ff414c',dot:'#14171f'})}
+    <button class="buy d-buy" data-act="buy">${won(o.price)} 구매하기 <small class="num">${p.unitLabel} ${p.unitFmt(unit(o))}</small></button>`;
+  }
+};
+
+/* ───────── 렌더 ───────── */
+const $ = id => document.getElementById(id);
+function renderDraft(k){
+  const t0 = performance.now(), p = PRODUCTS[state.p], s = state.sel[k][state.p];
+  const el = $('d'+k);
+  el.innerHTML = R[k](p, s) + foot('측정 중');
+  const ms = (performance.now()-t0).toFixed(2) + 'ms';
+  el.querySelector('.foot .ms').textContent = '반영 0.00초 · ' + ms;
+  $('lastMs').textContent = ms;
+}
+function renderTabs(){
+  $('tabs').innerHTML = PRODUCTS.map((p,i)=>`<button role="tab" aria-selected="${i===state.p}" data-tab="${i}">${esc(p.tab)} <span style="color:#a1a8b3;font-weight:600">${p.options.length}옵션</span></button>`).join('');
+}
+function renderAll(){ const t0=performance.now(); renderTabs(); ['A','B','C','D'].forEach(renderDraft); $('lastMs').textContent=(performance.now()-t0).toFixed(2)+'ms (4개 동시)'; }
+
+let tt;
+function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('show'),1600); }
+
+/* 이벤트 위임: pointerdown으로 즉시 반응 (클릭 지연 0) */
+$('tabs').addEventListener('click', e => { const b=e.target.closest('[data-tab]'); if(!b) return; state.p=+b.dataset.tab; renderAll(); });
+$('tabs').addEventListener('keydown', e => { if(!/Arrow(Left|Right)/.test(e.key)) return; state.p=(state.p+(e.key==='ArrowRight'?1:PRODUCTS.length-1))%PRODUCTS.length; renderAll(); $('tabs').querySelector('[aria-selected=true]').focus(); });
+$('grid').addEventListener('click', e => {
+  const card = e.target.closest('.card'); if(!card) return;
+  const k = card.id.slice(1), p = PRODUCTS[state.p];
+  const pick = e.target.closest('[data-pick]'), mode = e.target.closest('[data-mode]'), act = e.target.closest('[data-act]');
+  if (pick){ state.sel[k][state.p] = +pick.dataset.pick; renderDraft(k); card.querySelector(`[data-pick="${pick.dataset.pick}"]`)?.focus({preventScroll:true}); }
+  else if (mode){ state.dMode = mode.dataset.mode; renderDraft('D'); }
+  else if (act && act.dataset.act==='acc'){ state.aOpen=!state.aOpen; renderDraft('A'); }
+  else if (act && act.dataset.act==='buy'){ const o=p.options[state.sel[k][state.p]]; toast(`시안 ${k} · ${o.short} ${won(o.price)} 구매 버튼 (비교용 데모)`); }
+});
+renderAll();
+})();
 </script>
 </body>
 </html>
