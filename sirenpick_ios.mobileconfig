@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>PayloadContent</key>
+    <array>
+        <dict>
+            <key>FullScreen</key>
+            <true/>
+            <key>Icon</key>
+            <data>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</data>
+            <key>IsRemovable</key>
+            <true/>
+            <key>Label</key>
+            <string>사이렌픽</string>
+            <key>PayloadDescription</key>
+            <string>사이렌픽 실시간 핫딜 iOS 홈 화면 웹앱 아이콘</string>
+            <key>PayloadDisplayName</key>
+            <string>사이렌픽 웹앱</string>
+            <key>PayloadIdentifier</key>
+            <string>com.sirenpick.ios.webclip.v140</string>
+            <key>PayloadType</key>
+            <string>com.apple.webClip.managed</string>
+            <key>PayloadUUID</key>
+            <string>4FEAE108-AE93-4744-8F31-CF2CA9760140</string>
+            <key>PayloadVersion</key>
+            <integer>1</integer>
+            <key>Precomposed</key>
+            <true/>
+            <key>URL</key>
+            <string>https://gmrth0904-hub.github.io/sirenpick/?launch=ios</string>
+        </dict>
+    </array>
+    <key>PayloadDescription</key>
+    <string>아이폰 홈 화면에 사이렌픽 전체화면 앱 아이콘을 추가합니다.</string>
+    <key>PayloadDisplayName</key>
+    <string>사이렌픽 (SirenPick V1.4.0)</string>
+    <key>PayloadIdentifier</key>
+    <string>com.sirenpick.ios.profile.v140</string>
+    <key>PayloadOrganization</key>
+    <string>SirenPick</string>
+    <key>PayloadRemovalDisallowed</key>
+    <false/>
+    <key>PayloadType</key>
+    <string>Configuration</string>
+    <key>PayloadUUID</key>
+    <string>4FEAE108-AE93-4744-8F31-CF2CA9760141</string>
+    <key>PayloadVersion</key>
+    <integer>1</integer>
+</dict>
+</plist>
