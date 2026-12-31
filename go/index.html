@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>사이렌픽 핫딜 이동 중...</title></head>
+<body style="font-family:-apple-system,sans-serif;text-align:center;padding:48px 20px;color:#334155">
+<p>실시간 핫딜 페이지로 안전하게 이동하고 있어요...</p>
+<script>
+(function(){
+  const qs = location.search || '';
+  const p = new URLSearchParams(qs);
+  const rawU = p.get('u') || '';
+  const safeHost = /^https:\/\/([a-z0-9-]+\.)*(coupang\.com|coupa\.ng|naver\.com|naver\.me|gmarket\.co\.kr|11st\.co\.kr|linkprice\.com|lpweb\.kr|ohou\.se|toss\.im)(\/|$)/i;
+  const fallback = safeHost.test(rawU) ? rawU : 'https://info-charging-describes-viewpicture.trycloudflare.com';
+  const ctrl = window.AbortController ? new AbortController() : null;
+  const tmr = ctrl ? setTimeout(() => ctrl.abort(), 1600) : 0;
+  fetch('../live_endpoint.json?t=' + Date.now(), ctrl ? {signal: ctrl.signal} : undefined)
+    .then(r => r.json())
+    .then(d => {
+      if (tmr) clearTimeout(tmr);
+      const base = (d && d.url) ? d.url.replace(/\/+$/, '') : '';
+      if (base) location.replace(base + '/go' + qs);
+      else location.replace(fallback);
+    })
+    .catch(() => location.replace(fallback));
+})();
+</script></body></html>
