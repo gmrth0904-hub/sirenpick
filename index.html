@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>사이렌픽 V1.3.3 · 실시간 핫딜 앱 다운로드 & 웹 바로보기</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Pretendard","Malgun Gothic",sans-serif;background:#f5f7fb;color:#111827;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px}
+  .card{max-width:430px;width:100%;background:#fff;border-radius:26px;padding:30px 24px;box-shadow:0 16px 40px rgba(15,23,42,.08);text-align:center;border:1px solid #e6eaf2}
+  .logo{width:64px;height:64px;border-radius:20px;background:#fa334b;color:#fff;font-size:32px;display:inline-flex;align-items:center;justify-content:center;margin-bottom:14px;box-shadow:0 8px 20px rgba(250,51,75,.28)}
+  .ver{display:inline-block;background:#fff1f3;color:#e11d48;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;margin-bottom:8px}
+  h1{font-size:23px;margin:0 0 8px;letter-spacing:-.02em}
+  p{color:#64748b;font-size:14px;margin:0 0 22px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:15px 18px;border-radius:15px;font-size:15.5px;font-weight:800;text-decoration:none;margin-bottom:10px;transition:.15s}
+  .btn.apk{background:#fa334b;color:#fff;box-shadow:0 6px 16px rgba(250,51,75,.24)}
+  .btn.web{background:#111827;color:#fff}
+  .btn.sub{background:#f1f5f9;color:#334155;font-size:13.5px;padding:12px}
+  .tips{margin-top:18px;padding:13px 14px;border-radius:14px;background:#f8fafc;text-align:left;font-size:12.5px;color:#475569;border:1px solid #e2e8f0}
+  .tips b{color:#111827}
+</style>
+</head>
+<body>
+  <main class="card">
+    <div class="logo">⚡</div><br>
+    <span class="ver">V1.3.3 공식 배포판 · 별도 VPN 설치 불필요</span>
+    <h1>사이렌픽 (SirenPick)</h1>
+    <p>검증된 평소가 대비 진짜 핫딜만 실시간 포착 · 최대 90일 실측 가격 그래프 · 옵션별 최저가 비교</p>
+    <a class="btn apk" href="https://github.com/gmrth0904-hub/sirenpick/releases/latest/download/SirenPick_v1.3.3.apk">📱 안드로이드 앱(APK) 바로 다운로드</a>
+    <a class="btn web" id="webBtn" href="https://occupational-catering-modern-bouquet.trycloudflare.com">🌐 설치 없이 웹으로 바로 열기 (아이폰·PC)</a>
+    <a class="btn sub" href="./option_drafts.html">🎨 옵션 선택 디자인 2개 시안(A·B) 비교 보기</a>
+    <div class="tips">
+      <b>안드로이드 설치 안내:</b> 다운로드 후 파일을 누르고 <i>"출처를 알 수 없는 앱 허용 / 무시하고 설치"</i>를 누르면 바로 실행됩니다. 지인 누구에게나 이 페이지 주소를 그대로 공유하실 수 있습니다.
+    </div>
+  </main>
+  <script>
+    fetch('./live_endpoint.json?t=' + Date.now()).then(r => r.json()).then(d => {
+      if (d && d.url) document.getElementById('webBtn').href = d.url;
+    }).catch(() => {});
+  </script>
+</body>
+</html>
