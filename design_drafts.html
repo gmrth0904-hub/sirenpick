@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>사이렌픽 V1.4.0 · 전체 앱 디자인 3종 &amp; 매거진 백지 시안 2종 실시간 비교 랩</title>
+<style>
+:root{
+  --accent:#ff414c;--ink:#14171f;--muted:#7a8391;--line:#e3e6ec;--bg:#e9ecf1;
+  --sans:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+  --serif:"Noto Serif KR","Nanum Myeongjo","AppleMyungjo","Batang","바탕",Georgia,"Times New Roman",serif;
+  --mono:"JetBrains Mono","SF Mono",Consolas,"D2Coding",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:15px/1.45 var(--sans);color:var(--ink);background:var(--bg);letter-spacing:-.025em;-webkit-font-smoothing:antialiased;font-synthesis:none}
+button{font:inherit;color:inherit;letter-spacing:inherit;border:0;background:none;padding:0;cursor:pointer}
+a{color:inherit}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+:focus-visible{outline:2.5px solid #3d6bff;outline-offset:2px;border-radius:8px}
+
+/* ── 랩 셸 ── */
+.top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.9);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1400px;margin:0 auto;padding:14px clamp(14px,3vw,28px);display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+.top h1{margin:0;font-size:clamp(15px,1.6vw,18px);font-weight:790;letter-spacing:-.035em;line-height:1.3}
+.top p{margin:2px 0 0;font-size:12.5px;color:var(--muted)}
+.lab-tabs{margin-left:auto;display:flex;gap:4px;padding:4px;background:#f1f3f6;border-radius:14px;max-width:100%;overflow-x:auto}
+.lab-tabs button{white-space:nowrap;padding:10px 15px;border-radius:10px;font-size:13.5px;font-weight:680;color:#5b6472}
+.lab-tabs button[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(16,24,40,.08),0 2px 8px rgba(16,24,40,.06)}
+.note{max-width:1400px;margin:14px auto 0;padding:0 clamp(14px,3vw,28px);font-size:12.5px;color:var(--muted)}
+.note code{font:600 12px var(--mono);background:#fff;border:1px solid var(--line);padding:2px 6px;border-radius:6px;color:var(--ink)}
+.panel{max-width:1400px;margin:16px auto 64px;padding:0 clamp(14px,3vw,28px);display:grid;gap:28px;justify-items:center}
+.panel[hidden]{display:none}
+.panel.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.panel.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:980px}
+@media (max-width:1180px){.panel.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:780px){.panel.three,.panel.two{grid-template-columns:1fr}.lab-tabs{margin-left:0;width:100%}}
+.slot{width:100%;max-width:390px;display:flex;flex-direction:column;gap:10px}
+.slot-h{display:flex;gap:8px;align-items:baseline;padding:0 4px}
+.slot-h b{font-size:12px;font-weight:800;color:#fff;background:var(--ink);border-radius:7px;padding:3px 8px;flex:none}
+.slot-h span{font-size:14.5px;font-weight:730}
+.slot-d{margin:0;padding:0 4px;font-size:12.5px;color:var(--muted);line-height:1.5;min-height:38px}
+.phone{position:relative;width:100%;aspect-ratio:9/18.6;max-height:800px;border-radius:44px;padding:10px;background:#0e1016;box-shadow:0 30px 60px -24px rgba(16,24,40,.45),inset 0 0 0 1.5px #2a2e38}
+.screen{position:relative;width:100%;height:100%;border-radius:35px;overflow:hidden;background:#fff;isolation:isolate}
+.island{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:92px;height:26px;border-radius:20px;background:#0e1016;z-index:30}
+.scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.status{height:44px;display:flex;justify-content:space-between;align-items:center;padding:4px 26px 0;font:650 13px var(--sans);letter-spacing:0}
+.open{display:flex;align-items:center;justify-content:center;gap:8px;height:50px;border-radius:14px;background:var(--ink);color:#fff;text-decoration:none;font-size:13.5px;font-weight:700;transition:transform .1s}
+.open:hover{transform:translateY(-1px)}
+.open svg{flex:none}
+.open-path{text-align:center;font:600 11.5px var(--mono);color:var(--muted)}
+
+/* ════════ 홈 디자인 1 · 파스텔 에디토리얼 ════════ */
+.s1{background:#fbfaff;font-family:var(--sans)}
+.s1 .hd{display:flex;align-items:center;gap:8px;padding:6px 20px 10px}
+.s1 .logo{font-size:19px;font-weight:840;letter-spacing:-.05em}
+.s1 .logo i{font-style:normal;color:var(--accent)}
+.s1 .hd .ic{margin-left:auto;width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 1px 4px rgba(80,60,140,.1)}
+.s1 .search{margin:0 20px;height:44px;border-radius:14px;background:#fff;display:flex;align-items:center;gap:8px;padding:0 14px;font-size:13.5px;color:#9a98ad;box-shadow:0 2px 10px rgba(110,90,180,.08)}
+.s1 .hero{margin:14px 20px 0;padding:20px;border-radius:24px;background:linear-gradient(135deg,#ffd9e0 0%,#e6dcff 52%,#d4f3ea 100%);position:relative;overflow:hidden}
+.s1 .hero:after{content:"";position:absolute;right:-30px;top:-30px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.45)}
+.s1 .hero small{font-size:11.5px;font-weight:700;color:#7a5ac8;background:rgba(255,255,255,.7);padding:4px 9px;border-radius:999px}
+.s1 .hero h3{margin:10px 0 4px;font-size:22px;font-weight:820;letter-spacing:-.05em;line-height:1.25;position:relative;z-index:1}
+.s1 .hero p{margin:0;font-size:12.5px;color:#5d5672}
+.s1 .sec{display:flex;justify-content:space-between;align-items:baseline;padding:20px 20px 10px}
+.s1 .sec h4{margin:0;font-size:16px;font-weight:790}
+.s1 .sec a{font-size:12px;color:#9a98ad;text-decoration:none}
+.s1 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 20px}
+.s1 .tile{border-radius:18px;padding:12px 10px 10px;display:flex;flex-direction:column;gap:8px;font-size:12.5px;font-weight:700;color:#3d3a4c;text-align:left}
+.s1 .tile span{font-size:10.5px;font-weight:600;color:#7c7890}
+.s1 .deal{display:flex;gap:12px;align-items:center;margin:0 20px 10px;padding:12px;background:#fff;border-radius:18px;box-shadow:0 2px 12px rgba(110,90,180,.07)}
+.s1 .deal .im{width:64px;height:64px;border-radius:14px;flex:none;display:grid;place-items:center}
+.s1 .deal .nm{font-size:13px;font-weight:620;line-height:1.35;color:#3d3a4c}
+.s1 .deal .pr{margin-top:4px;font-size:16px;font-weight:820}
+.s1 .deal .pr em{font-style:normal;color:var(--accent);margin-right:5px}
+.s1 .deal .tg{display:inline-block;margin-top:4px;font-size:10.5px;font-weight:700;color:#7a5ac8;background:#f1ebff;padding:2px 7px;border-radius:6px}
+.s1 .tabbar{position:absolute;left:16px;right:16px;bottom:16px;height:62px;border-radius:24px;background:rgba(255,255,255,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 10px 30px rgba(80,60,140,.18);display:flex;justify-content:space-around;align-items:center;z-index:20}
+.s1 .tabbar div{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:650;color:#a19db5}
+.s1 .tabbar .on{color:var(--ink)}
+.s1 .tabbar .on:after{content:"";width:4px;height:4px;border-radius:50%;background:var(--accent)}
+
+/* ════════ 홈 디자인 2 · 미니멀 스튜디오 벤토 ════════ */
+.s2{background:#f7f7f5;color:#111}
+.s2 .hd{display:flex;align-items:flex-end;padding:8px 20px 14px}
+.s2 .wm{font-size:11px;font-weight:800;letter-spacing:.28em}
+.s2 .wm b{display:block;margin-top:3px;font-size:24px;letter-spacing:-.05em;font-weight:820}
+.s2 .hd .r{margin-left:auto;display:flex;gap:6px}
+.s2 .hd .r span{width:36px;height:36px;border-radius:50%;border:1px solid #e5e5e0;background:#fff;display:grid;place-items:center}
+.s2 .bento{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px}
+.s2 .b{background:#fff;border:1px solid #e5e5e0;border-radius:24px;padding:16px;position:relative;overflow:hidden}
+.s2 .b.big{grid-column:1/-1;padding:18px 18px 16px}
+.s2 .eyebrow{font-size:10.5px;font-weight:760;letter-spacing:.16em;color:#8a8a82}
+.s2 .big h3{margin:6px 0 0;font-size:25px;font-weight:820;letter-spacing:-.055em;line-height:1.15}
+.s2 .big .art{height:150px;margin:12px -4px 12px;border-radius:18px;background:#f2f2ee;display:grid;place-items:center}
+.s2 .row{display:flex;justify-content:space-between;align-items:flex-end}
+.s2 .row .p{font-size:22px;font-weight:820;letter-spacing:-.04em}
+.s2 .row .p s{display:block;font-size:12px;font-weight:500;color:#9b9b93;letter-spacing:-.02em}
+.s2 .coral{color:#ff5a4e}
+.s2 .cta{height:40px;padding:0 16px;border-radius:999px;background:#111;color:#fff;font-size:12.5px;font-weight:700;display:inline-flex;align-items:center}
+.s2 .stat b{display:block;margin-top:14px;font-size:34px;font-weight:840;letter-spacing:-.06em;line-height:1}
+.s2 .stat span{font-size:11.5px;color:#8a8a82}
+.s2 .stat.coralbg{background:#ff5a4e;border-color:#ff5a4e;color:#fff}
+.s2 .stat.coralbg .eyebrow,.s2 .stat.coralbg span{color:rgba(255,255,255,.8)}
+.s2 .list{grid-column:1/-1;padding:6px 16px}
+.s2 .li{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #efefea}
+.s2 .li:first-child{border-top:0}
+.s2 .li .im{width:52px;height:52px;border-radius:14px;background:#f2f2ee;display:grid;place-items:center;flex:none}
+.s2 .li .nm{font-size:13px;font-weight:600;line-height:1.35}
+.s2 .li .pr{margin-left:auto;text-align:right;font-size:14.5px;font-weight:780}
+.s2 .li .pr small{display:block;font-size:11px;font-weight:700}
+.s2 .chips{display:flex;gap:6px;padding:14px 16px 0;overflow:hidden}
+.s2 .chips span{flex:none;height:34px;padding:0 14px;border-radius:999px;border:1px solid #e5e5e0;background:#fff;display:inline-flex;align-items:center;font-size:12.5px;font-weight:640}
+.s2 .chips span.on{background:#111;color:#fff;border-color:#111}
+.s2 .tabbar{position:absolute;left:0;right:0;bottom:0;height:72px;background:#fff;border-top:1px solid #e5e5e0;display:flex;justify-content:space-around;padding-top:10px;z-index:20}
+.s2 .tabbar div{font-size:10.5px;font-weight:700;color:#a3a39b;display:flex;flex-direction:column;align-items:center;gap:4px}
+.s2 .tabbar .on{color:#111}
+
+/* ════════ 홈 디자인 3 · 딜 레이더 프로 ════════ */
+.s3{background:#f1f4f9;color:#0f1729}
+.s3 .hd{display:flex;align-items:center;gap:8px;padding:6px 16px 8px}
+.s3 .logo{font-size:17px;font-weight:840;letter-spacing:-.04em}
+.s3 .logo small{font:700 10px var(--mono);color:#fff;background:#0f1729;padding:2px 5px;border-radius:4px;margin-left:5px;letter-spacing:.02em;vertical-align:2px}
+.s3 .live{margin-left:auto;display:flex;align-items:center;gap:5px;font:700 10.5px var(--mono);color:#0b8a4a;letter-spacing:0}
+.s3 .live i{width:7px;height:7px;border-radius:50%;background:#12b860;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+.s3 .ticker{display:grid;grid-template-columns:repeat(3,1fr);margin:0 16px;background:#0f1729;color:#fff;border-radius:14px;overflow:hidden}
+.s3 .ticker div{padding:10px 12px;border-left:1px solid rgba(255,255,255,.08)}
+.s3 .ticker div:first-child{border-left:0}
+.s3 .ticker span{display:block;font:600 9.5px var(--mono);color:#8b97ad;letter-spacing:.06em}
+.s3 .ticker b{display:block;margin-top:2px;font:700 17px var(--mono);letter-spacing:-.02em}
+.s3 .ticker .dn{color:#ff6b74}.s3 .ticker .up{color:#4ade80}
+.s3 .flt{display:flex;gap:6px;padding:12px 16px 4px;overflow:hidden}
+.s3 .flt span{flex:none;height:30px;padding:0 11px;border-radius:8px;background:#fff;border:1px solid #dde3ee;display:inline-flex;align-items:center;font-size:11.5px;font-weight:700;color:#4b5770}
+.s3 .flt span.on{background:#2453ff;border-color:#2453ff;color:#fff}
+.s3 .sort{display:flex;justify-content:space-between;padding:8px 16px;font:600 10.5px var(--mono);color:#7b879c;letter-spacing:.02em}
+.s3 .card{position:relative;margin:0 16px 10px;background:#fff;border:1px solid #dde3ee;border-radius:16px;padding:12px;overflow:hidden}
+.s3 .ribbon{position:absolute;top:10px;right:-30px;transform:rotate(45deg);width:110px;text-align:center;background:#ff414c;color:#fff;font:800 11px var(--mono);padding:3px 0;letter-spacing:0}
+.s3 .ct{display:flex;gap:10px}
+.s3 .im{width:58px;height:58px;border-radius:12px;background:#eef2f8;display:grid;place-items:center;flex:none}
+.s3 .nm{font-size:12.5px;font-weight:650;line-height:1.35;padding-right:36px}
+.s3 .src{font:600 10px var(--mono);color:#7b879c;margin-top:3px;letter-spacing:0}
+.s3 .pr{display:flex;align-items:baseline;gap:6px;margin-top:10px}
+.s3 .pr b{font:800 19px var(--mono);letter-spacing:-.03em}
+.s3 .pr s{font:500 11px var(--mono);color:#98a2b3}
+.s3 .delta{display:flex;align-items:center;justify-content:space-between;margin-top:8px;padding:8px 10px;border-radius:10px;background:#fff1f2;border:1px solid #ffd5d8}
+.s3 .delta b{font:800 13px var(--mono);color:#e3242f;letter-spacing:-.02em}
+.s3 .delta span{font-size:10.5px;font-weight:700;color:#b4505a}
+.s3 .rng{margin-top:9px}
+.s3 .rng-h{display:flex;justify-content:space-between;font:600 9.5px var(--mono);color:#7b879c;letter-spacing:0}
+.s3 .bar{position:relative;height:6px;border-radius:3px;background:linear-gradient(90deg,#12b860,#f5c044 55%,#ff6b74);margin:5px 0 3px}
+.s3 .bar i{position:absolute;top:-4px;width:3px;height:14px;border-radius:2px;background:#0f1729;box-shadow:0 0 0 2px #fff}
+.s3 .rng-v{display:flex;justify-content:space-between;font:700 10px var(--mono);color:#4b5770;letter-spacing:0}
+.s3 .tabbar{position:absolute;left:0;right:0;bottom:0;height:70px;background:#0f1729;display:flex;justify-content:space-around;padding-top:12px;z-index:20}
+.s3 .tabbar div{font:700 9.5px var(--mono);color:#6c7890;display:flex;flex-direction:column;align-items:center;gap:4px;letter-spacing:.04em}
+.s3 .tabbar .on{color:#fff}
+
+/* ════════ 매거진 시안 1 · 단일품목 포커스 카드 ════════ */
+.m1{background:#fff;color:#1d1b26}
+.m1 .hd{display:flex;align-items:center;padding:6px 20px 8px;gap:8px}
+.m1 .hd h3{margin:0;font-size:21px;font-weight:840;letter-spacing:-.05em}
+.m1 .hd span{margin-left:auto;font-size:12px;color:#9590a8}
+.m1 .cover{margin:6px 20px 0;padding:20px;border-radius:24px;background:linear-gradient(150deg,#ffe3ea,#efe6ff);text-align:left;width:calc(100% - 40px);display:block}
+.m1 .cover small{font-size:11px;font-weight:750;color:#a3496a}
+.m1 .cover h4{margin:8px 0 6px;font-size:20px;font-weight:820;line-height:1.3;letter-spacing:-.05em}
+.m1 .cover p{margin:0;font-size:12.5px;color:#625d74}
+.m1 .cover .art{height:120px;margin-top:14px;border-radius:18px;background:rgba(255,255,255,.65);display:grid;place-items:center}
+.m1 .lh{padding:22px 20px 8px;font-size:15px;font-weight:790}
+.m1 .item{display:flex;gap:14px;align-items:center;width:100%;padding:12px 20px;text-align:left}
+.m1 .sq{width:76px;height:76px;border-radius:16px;flex:none;display:grid;place-items:center;background:#f6f5fa}
+.m1 .item small{font-size:10.5px;font-weight:750;color:#a3496a}
+.m1 .item b{display:block;margin-top:3px;font-size:14px;font-weight:720;line-height:1.35}
+.m1 .item span{display:block;margin-top:4px;font-size:11.5px;color:#9590a8}
+/* 리더 */
+.m1 .rd-top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;height:52px;padding:0 14px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.back{display:inline-flex;align-items:center;gap:4px;height:34px;padding:0 10px 0 6px;border-radius:999px;font-size:13px;font-weight:700}
+.m1 .back{background:#f4f2f8}
+.m1 .rd-hero{margin:0 20px;height:200px;border-radius:24px;display:grid;place-items:center}
+.m1 .rd h2{margin:18px 20px 6px;font-size:23px;font-weight:840;line-height:1.3;letter-spacing:-.05em}
+.m1 .rd .dek{margin:0 20px;font-size:13.5px;color:#625d74;line-height:1.6}
+.m1 .crit{margin:22px 20px 0;display:grid;gap:12px}
+.m1 .cr{display:flex;gap:14px;padding:16px;border-radius:18px;background:#f8f6fc}
+.m1 .cr .n{width:34px;height:34px;border-radius:12px;background:#1d1b26;color:#fff;display:grid;place-items:center;font-weight:820;font-size:15px;flex:none}
+.m1 .cr b{display:block;font-size:14.5px;font-weight:760}
+.m1 .cr p{margin:4px 0 0;font-size:12.5px;line-height:1.6;color:#625d74}
+.m1 .pick{margin:22px 20px 40px;padding:16px;border-radius:20px;border:1.5px solid #1d1b26}
+.m1 .pick small{font-size:11px;font-weight:760;color:#a3496a}
+.m1 .pick .row{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.m1 .pick b{font-size:14px;font-weight:700}
+.m1 .pick .pr{font-size:18px;font-weight:840}
+.m1 .pick .pr em{font-style:normal;color:var(--accent);margin-right:4px}
+.m1 .pick button{margin-top:12px;width:100%;height:46px;border-radius:13px;background:var(--accent);color:#fff;font-weight:740;font-size:14px}
+
+/* ════════ 매거진 시안 2 · 모노클 에디토리얼 북 & 스펙 인덱스 ════════ */
+.m2{background:#faf8f4;color:#1a1814}
+.m2 .mast{padding:4px 20px 14px;border-bottom:2px solid #1a1814;margin:0 0 0}
+.m2 .mast-top{display:flex;justify-content:space-between;font:700 9.5px var(--mono);letter-spacing:.16em;color:#6f685c;padding:6px 0 8px;border-bottom:1px solid #d9d3c7}
+.m2 .mast h3{margin:10px 0 0;font:700 34px/1 var(--serif);letter-spacing:-.04em}
+.m2 .mast h3 i{font-style:italic;font-weight:400;color:#b4412f}
+.m2 .mast p{margin:6px 0 0;font:500 12px var(--serif);color:#6f685c;letter-spacing:-.01em}
+.m2 .toc{display:flex;gap:0;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid #d9d3c7}
+.m2 .toc::-webkit-scrollbar{display:none}
+.m2 .toc span{flex:none;padding:9px 12px;font:700 10px var(--mono);letter-spacing:.08em;color:#8a8273;border-right:1px solid #e6e0d4}
+.m2 .toc span.on{color:#1a1814;background:#f1ece2}
+.m2 .iss{display:block;width:100%;text-align:left;padding:18px 20px 20px;border-bottom:1px solid #d9d3c7}
+.m2 .iss-h{display:flex;gap:14px;align-items:flex-start}
+.m2 .no{font:400 44px/0.9 var(--serif);letter-spacing:-.05em;color:#b4412f;flex:none;min-width:52px}
+.m2 .no small{display:block;font:700 8.5px var(--mono);letter-spacing:.18em;color:#8a8273;margin-bottom:5px}
+.m2 .iss h4{margin:0;font:700 18px/1.3 var(--serif);letter-spacing:-.04em}
+.m2 .iss .dek{margin:5px 0 0;font:400 12px/1.55 var(--serif);color:#5f594e}
+.m2 .formula{margin-top:14px;border:1px solid #1a1814;background:#fff}
+.m2 .formula-h{display:flex;justify-content:space-between;padding:6px 10px;background:#1a1814;color:#faf8f4;font:700 9.5px var(--mono);letter-spacing:.14em}
+.m2 .formula ol{margin:0;padding:8px 10px 9px 30px;font-size:12px;line-height:1.6;font-weight:560}
+.m2 .formula li::marker{font:700 11px var(--mono);color:#b4412f}
+.m2 .strip{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:8px;border:1px solid #d1c9ba;background:#f4f0e7}
+.m2 .strip div{padding:7px 8px;border-left:1px solid #d1c9ba;min-width:0}
+.m2 .strip div:first-child{border-left:0}
+.m2 .strip span{display:block;font:700 8.5px var(--mono);letter-spacing:.1em;color:#8a8273}
+.m2 .strip b{display:block;margin-top:3px;font-size:11.5px;font-weight:720;line-height:1.3;word-break:keep-all}
+.m2 .strip .low b{color:#b4412f;font-family:var(--mono);letter-spacing:-.02em}
+/* 리더(레저) */
+.m2 .rd-top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;height:50px;padding:0 14px;background:rgba(250,248,244,.94);border-bottom:1px solid #d9d3c7;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.m2 .back{border:1px solid #1a1814;font-family:var(--mono);font-size:11px;letter-spacing:.06em}
+.m2 .rd-top span{font:700 9.5px var(--mono);letter-spacing:.14em;color:#6f685c}
+.m2 .rd-kick{padding:22px 20px 0;font:700 10px var(--mono);letter-spacing:.18em;color:#b4412f}
+.m2 .rd h2{margin:8px 20px 0;font:700 27px/1.22 var(--serif);letter-spacing:-.05em}
+.m2 .rd .byline{margin:10px 20px 0;padding-bottom:14px;border-bottom:1px solid #1a1814;font:600 10.5px var(--mono);color:#6f685c;letter-spacing:.04em}
+.m2 .rd .lede{margin:16px 20px 0;font:400 14.5px/1.75 var(--serif);color:#2c2922}
+.m2 .rd .lede:first-letter{float:left;font:700 46px/0.85 var(--serif);margin:4px 8px 0 0;color:#b4412f}
+.m2 .ledger{margin:22px 20px 0;border-top:2px solid #1a1814}
+.m2 .ledger-h{display:flex;justify-content:space-between;padding:8px 0;font:700 9.5px var(--mono);letter-spacing:.14em;border-bottom:1px solid #1a1814}
+.m2 .lg{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:14px 0;border-bottom:1px solid #d9d3c7}
+.m2 .lg .k{font:400 26px/1 var(--serif);color:#b4412f}
+.m2 .lg b{display:block;font:700 15px/1.35 var(--serif);letter-spacing:-.03em}
+.m2 .lg p{margin:5px 0 0;font:400 12.5px/1.7 var(--serif);color:#4b463d}
+.m2 .lg .verdict{display:inline-block;margin-top:7px;font:700 9.5px var(--mono);letter-spacing:.08em;border:1px solid #1a1814;padding:2px 6px}
+.m2 .shelf-h{margin:26px 20px 0;display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid #1a1814;padding-top:8px}
+.m2 .shelf-h b{font:700 9.5px var(--mono);letter-spacing:.14em}
+.m2 .shelf-h span{font:600 9.5px var(--mono);color:#0b8a4a;letter-spacing:.06em}
+.m2 .shelf{display:flex;gap:10px;overflow-x:auto;padding:12px 20px 44px;scrollbar-width:none}
+.m2 .shelf::-webkit-scrollbar{display:none}
+.m2 .sh{flex:none;width:168px;background:#fff;border:1px solid #d1c9ba;padding:12px}
+.m2 .sh.best{border-color:#1a1814;box-shadow:4px 4px 0 #1a1814}
+.m2 .sh small{display:block;font:700 9px var(--mono);letter-spacing:.1em;color:#8a8273}
+.m2 .sh b{display:block;margin-top:6px;font-size:12.5px;font-weight:700;line-height:1.35;min-height:34px}
+.m2 .sh .p{margin-top:8px;font:800 17px var(--mono);letter-spacing:-.03em}
+.m2 .sh .p em{font-style:normal;font-size:11px;color:#b4412f;margin-right:4px}
+.m2 .sh .u{font:600 10px var(--mono);color:#6f685c;margin-top:2px;letter-spacing:0}
+.m2 .sh button{margin-top:10px;width:100%;height:34px;background:#1a1814;color:#faf8f4;font:700 11px var(--mono);letter-spacing:.06em}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div>
+      <h1>사이렌픽 V1.4.0 · 전체 앱 디자인 3종 &amp; 매거진 백지 시안 2종 실시간 비교 랩</h1>
+      <p>프레임 안은 실제처럼 스크롤되고, 매거진은 카드를 누르면 본문 리더까지 열려요.</p>
+    </div>
+    <div class="lab-tabs" role="tablist" aria-label="비교 그룹">
+      <button role="tab" aria-selected="true" aria-controls="pHome" data-lab="pHome">1. 전체 앱 홈 디자인 3종 비교</button>
+      <button role="tab" aria-selected="false" aria-controls="pMag" data-lab="pMag">2. 매거진 디자인 2종(기존 vs 백지 신규) 비교</button>
+    </div>
+  </div>
+</header>
+<p class="note" id="fileNote" hidden>지금은 파일로 직접 열려 있어서 하단 링크가 앱 서버를 찾지 못할 수 있어요. 사이렌픽 앱 서버에서 <code>/option_drafts.html</code>처럼 같은 위치의 <code>/design_drafts.html</code>로 열면 링크가 바로 작동해요.</p>
+
+<main>
+  <section class="panel three" id="pHome" role="tabpanel">
+    <div class="slot">
+      <div class="slot-h"><b>디자인 1</b><span>사이렌픽 오리지널 · 파스텔 에디토리얼</span></div>
+      <p class="slot-d">6색 파스텔 타일 + 소프트 그라데이션 히어로 + 떠 있는 하단 탭바.</p>
+      <div class="phone"><div class="screen s1"><div class="island"></div><div class="scroll" id="home1"></div><div id="home1bar"></div></div></div>
+      <a class="open" href="/?skin=1">실제 사이렌픽 앱에서 이 시안 바로 적용해 열기 ↗</a><div class="open-path">/?skin=1</div>
+    </div>
+    <div class="slot">
+      <div class="slot-h"><b>디자인 2</b><span>백지 시안 2 · 미니멀 스튜디오 벤토</span></div>
+      <p class="slot-d">웜 알라바스터 바탕 + 순백 24px 헤어라인 벤토 카드 + 잉크 블랙 & 코랄 포인트.</p>
+      <div class="phone"><div class="screen s2"><div class="island"></div><div class="scroll" id="home2"></div><div id="home2bar"></div></div></div>
+      <a class="open" href="/?skin=2">실제 사이렌픽 앱에서 이 시안 바로 적용해 열기 ↗</a><div class="open-path">/?skin=2</div>
+    </div>
+    <div class="slot">
+      <div class="slot-h"><b>디자인 3</b><span>백지 시안 3 · 딜 레이더 프로</span></div>
+      <p class="slot-d">쿨 슬레이트 표면 + 고밀도 딜 카드(할인 리본 · 절약 델타 · 90일 레인지 바).</p>
+      <div class="phone"><div class="screen s3"><div class="island"></div><div class="scroll" id="home3"></div><div id="home3bar"></div></div></div>
+      <a class="open" href="/?skin=3">실제 사이렌픽 앱에서 이 시안 바로 적용해 열기 ↗</a><div class="open-path">/?skin=3</div>
+    </div>
+  </section>
+
+  <section class="panel two" id="pMag" role="tabpanel" hidden>
+    <div class="slot">
+      <div class="slot-h"><b>매거진 1</b><span>단일품목 포커스 카드형 (기존)</span></div>
+      <p class="slot-d">파스텔 커버 카드 + 정사각 누끼 썸네일 리스트 → 번호형 3가지 구매 기준 리더.</p>
+      <div class="phone"><div class="screen m1"><div class="island"></div><div class="scroll" id="mag1"></div></div></div>
+      <a class="open" href="/magazine?mgDraft=1">실제 사이렌픽 앱에서 이 시안 바로 적용해 열기 ↗</a><div class="open-path">/magazine?mgDraft=1</div>
+    </div>
+    <div class="slot">
+      <div class="slot-h"><b>매거진 2</b><span>모노클 에디토리얼 북 & 스펙 인덱스 (백지 신규)</span></div>
+      <p class="slot-d">아이보리 페이퍼 · 세리프 ISSUE 넘버링 · 구매 공식 박스 · 스펙 스트립 → 레저 본문 + 딜 선반.</p>
+      <div class="phone"><div class="screen m2"><div class="island"></div><div class="scroll" id="mag2"></div></div></div>
+      <a class="open" href="/magazine?mgDraft=2">실제 사이렌픽 앱에서 이 시안 바로 적용해 열기 ↗</a><div class="open-path">/magazine?mgDraft=2</div>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const won = n => n.toLocaleString('ko-KR') + '원';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+if (location.protocol === 'file:') $('fileNote').hidden = false;
+
+/* ───────── 상품 일러스트(외부 이미지 없이 SVG) ───────── */
+const ART = {
+  mattress:(s=44)=>`<svg width="${s}" height="${s}" viewBox="0 0 48 48" fill="none"><rect x="5" y="20" width="38" height="12" rx="4" fill="#dfe6f3"/><rect x="5" y="16" width="38" height="8" rx="4" fill="#fff" stroke="#b9c4d8" stroke-width="1.5"/><path d="M12 19.5h4M22 19.5h4M32 19.5h4" stroke="#cdd6e6" stroke-width="1.5" stroke-linecap="round"/><path d="M9 32v5M39 32v5" stroke="#9aa6bb" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+  laptop:(s=44)=>`<svg width="${s}" height="${s}" viewBox="0 0 48 48" fill="none"><rect x="9" y="10" width="30" height="21" rx="3" fill="#2b2f3a"/><rect x="11.5" y="12.5" width="25" height="16" rx="1.5" fill="url(#lg)"/><path d="M4 34h40l-3 3.5H7z" fill="#a3abb8"/><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7b8fd6"/><stop offset="1" stop-color="#3b4a7a"/></linearGradient></defs></svg>`,
+  water:(s=44)=>`<svg width="${s}" height="${s}" viewBox="0 0 48 48" fill="none"><rect x="20" y="4" width="8" height="4" rx="1.5" fill="#3d6bff"/><path d="M18 9h12l2 5v26a3 3 0 0 1-3 3H19a3 3 0 0 1-3-3V14z" fill="#e3eeff" stroke="#8fb0ff" stroke-width="1.5"/><path d="M16 23h16v8H16z" fill="#b5cdff"/></svg>`,
+  fryer:(s=44)=>`<svg width="${s}" height="${s}" viewBox="0 0 48 48" fill="none"><rect x="10" y="8" width="28" height="34" rx="9" fill="#2e3038"/><rect x="14" y="24" width="20" height="14" rx="4" fill="#40434d"/><rect x="20" y="29" width="8" height="2.5" rx="1.2" fill="#9aa0ad"/><circle cx="24" cy="16" r="4" fill="#ff8a5c"/></svg>`,
+  rice:(s=44)=>`<svg width="${s}" height="${s}" viewBox="0 0 48 48" fill="none"><path d="M8 20h32l-3 16a6 6 0 0 1-6 5H17a6 6 0 0 1-6-5z" fill="#fff" stroke="#d5d9e0" stroke-width="1.5"/><ellipse cx="24" cy="20" rx="16" ry="5" fill="#f6f2e8" stroke="#d5d9e0" stroke-width="1.5"/><path d="M14 28h20" stroke="#ff414c" stroke-width="3"/></svg>`,
+  towel:(s=44)=>`<svg width="${s}" height="${s}" viewBox="0 0 48 48" fill="none"><rect x="8" y="12" width="32" height="24" rx="12" fill="#fff" stroke="#d5d9e0" stroke-width="1.5"/><circle cx="24" cy="24" r="6" fill="#f1f3f6" stroke="#d5d9e0" stroke-width="1.5"/><path d="M10 30c6-2 10 2 14 0s8-2 14 0" stroke="#9fd8c4" stroke-width="2"/></svg>`,
+  vacuum:(s=44)=>`<svg width="${s}" height="${s}" viewBox="0 0 48 48" fill="none"><path d="M30 6l-10 30" stroke="#7d8696" stroke-width="3" stroke-linecap="round"/><rect x="25" y="6" width="12" height="14" rx="4" fill="#7a5ac8"/><path d="M12 36h14a3 3 0 0 1 0 6H12a3 3 0 0 1 0-6z" fill="#2e3038"/></svg>`,
+  cola:(s=44)=>`<svg width="${s}" height="${s}" viewBox="0 0 48 48" fill="none"><rect x="15" y="7" width="18" height="34" rx="5" fill="#1d1d1f"/><rect x="15" y="18" width="18" height="12" fill="#ff414c"/><rect x="17" y="5" width="14" height="4" rx="2" fill="#b8bcc4"/></svg>`,
+};
+
+/* ───────── 홈 딜 데이터 ───────── */
+const DEALS = [
+  { n:'Apple 맥북 에어 M4 15형 24GB/512GB', a:'laptop', p:2345410, r:2490000, lo:2299000, hi:2490000, src:'공식몰', c:'#e9edff' },
+  { n:'포근잠 하이브리드 매트리스 싱글', a:'mattress', p:99000, r:459000, lo:99000, hi:469000, src:'로켓배송', c:'#ffe7ec' },
+  { n:'강원 평창수 무라벨 2L × 12병', a:'water', p:9900, r:13800, lo:9900, hi:14400, src:'로켓배송', c:'#e2f1ff' },
+  { n:'바삭쿡 오븐형 에어프라이어 12L', a:'fryer', p:79900, r:129000, lo:74900, hi:139000, src:'오픈마켓', c:'#fff0e3' },
+  { n:'햇살밥 즉석밥 210g × 36개', a:'rice', p:27900, r:36900, lo:27900, hi:38900, src:'로켓프레시', c:'#fff8dc' },
+  { n:'도톰 3겹 키친타월 150매 × 12롤', a:'towel', p:11900, r:16900, lo:11400, hi:17900, src:'로켓배송', c:'#e3f6ee' },
+];
+const off = d => Math.round((1 - d.p / d.r) * 100);
+
+/* 공용 아이콘 */
+const I = {
+  search:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  bell:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3a6 6 0 0 0-6 6v4l-1.5 2.5h15L18 13V9a6 6 0 0 0-6-6Z" stroke="currentColor" stroke-width="1.8"/><path d="M10 19a2 2 0 0 0 4 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  home:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+  grid:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="4" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.8"/><rect x="4" y="13" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="13" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.8"/></svg>',
+  book:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z" stroke="currentColor" stroke-width="1.8"/><path d="M4 21V5" stroke="currentColor" stroke-width="1.8"/></svg>',
+  heart:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+  user:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M4 20a8 8 0 0 1 16 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  back:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="m15 6-6 6 6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+};
+const status = (color='#111') => `<div class="status" style="color:${color}"><span class="num">9:41</span><span><svg width="44" height="12" viewBox="0 0 44 12" fill="${color}"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="21" y="1" width="20" height="10" rx="3" fill="none" stroke="${color}" stroke-opacity=".5"/><rect x="23" y="3" width="14" height="6" rx="1.5"/></svg></span></div>`;
+const tabs = ['홈','카테고리','매거진','찜','마이'], tabIcons = [I.home,I.grid,I.book,I.heart,I.user];
+
+/* ═════════ 홈 1 ═════════ */
+function home1(){
+  const tiles = [['가전·디지털','하락 8','#ffe3ea'],['식품','최저가 14','#fff3d6'],['생활용품','하락 6','#dff5ec'],['뷰티','최저가 5','#e9e2ff'],['육아','하락 3','#dcecff'],['반려동물','최저가 4','#ffe9dc']];
+  $('home1').innerHTML = status() + `
+    <div class="hd"><div class="logo">사이렌<i>픽</i></div><div class="ic">${I.bell}</div></div>
+    <div class="search">${I.search} 찾는 상품을 검색해 보세요</div>
+    <div class="hero"><small>오늘 08:30 업데이트</small><h3>가격이 내려간<br>84개를 골랐어요</h3><p>하락 23개 · 90일 최저가 57개</p></div>
+    <div class="sec"><h4>카테고리</h4><a>전체보기</a></div>
+    <div class="tiles">${tiles.map(t=>`<div class="tile" style="background:${t[2]}">${t[0]}<span>${t[1]}</span></div>`).join('')}</div>
+    <div class="sec"><h4>지금 가장 많이 내린 딜</h4><a>더보기</a></div>
+    ${DEALS.map(d=>`<div class="deal"><div class="im" style="background:${d.c}">${ART[d.a](40)}</div><div><div class="nm">${esc(d.n)}</div><div class="pr num"><em>${off(d)}%</em>${won(d.p)}</div><span class="tg">${d.p<=d.lo?'90일 최저가':'평소보다 저렴'}</span></div></div>`).join('')}
+    <div style="height:96px"></div>`;
+  $('home1bar').innerHTML = `<div class="tabbar">${tabs.map((t,i)=>`<div class="${i?'':'on'}">${tabIcons[i]}${t}</div>`).join('')}</div>`;
+}
+/* ═════════ 홈 2 ═════════ */
+function home2(){
+  const d = DEALS[0];
+  $('home2').innerHTML = status('#111') + `
+    <div class="hd"><div class="wm">SIRENPICK<b>오늘의 셀렉션</b></div><div class="r"><span>${I.search}</span><span>${I.bell}</span></div></div>
+    <div class="bento">
+      <div class="b big"><div class="eyebrow">TODAY'S PICK · 01</div><h3>맥북 에어 M4,<br>지금이 살 때.</h3>
+        <div class="art">${ART.laptop(110)}</div>
+        <div class="row"><div class="p num"><s>${won(d.r)}</s>${won(d.p)}</div><span class="cta">보러 가기</span></div></div>
+      <div class="b stat coralbg"><div class="eyebrow">DROP</div><b class="num">23</b><span>오늘 가격 하락</span></div>
+      <div class="b stat"><div class="eyebrow">LOWEST</div><b class="num">57</b><span>90일 최저가</span></div>
+    </div>
+    <div class="chips"><span class="on">전체</span><span>가전</span><span>식품</span><span>생활</span><span>뷰티</span></div>
+    <div class="bento" style="margin-top:10px"><div class="b list">
+      ${DEALS.slice(1).map(x=>`<div class="li"><div class="im">${ART[x.a](34)}</div><div class="nm">${esc(x.n)}</div><div class="pr num">${won(x.p)}<small class="coral">-${off(x)}%</small></div></div>`).join('')}
+    </div></div>
+    <div style="height:96px"></div>`;
+  $('home2bar').innerHTML = `<div class="tabbar">${tabs.map((t,i)=>`<div class="${i?'':'on'}">${tabIcons[i]}${t}</div>`).join('')}</div>`;
+}
+/* ═════════ 홈 3 ═════════ */
+function home3(){
+  const pos = d => Math.round(Math.min(100,Math.max(0,(d.p-d.lo)/((d.hi-d.lo)||1)*100)));
+  $('home3').innerHTML = status('#0f1729') + `
+    <div class="hd"><div class="logo">사이렌픽<small>PRO</small></div><div class="live"><i></i>LIVE 08:31</div></div>
+    <div class="ticker"><div><span>DROPS</span><b class="dn num">▼23</b></div><div><span>90D LOW</span><b class="up num">57</b></div><div><span>AVG OFF</span><b class="num">-31%</b></div></div>
+    <div class="flt"><span class="on">절약액순</span><span>할인율</span><span>90일 최저</span><span>방금 하락</span></div>
+    <div class="sort"><span>RESULTS 84</span><span>SORT: SAVE ▼</span></div>
+    ${[...DEALS].sort((a,b)=>(b.r-b.p)-(a.r-a.p)).map(d=>`<div class="card"><div class="ribbon num">-${off(d)}%</div>
+      <div class="ct"><div class="im">${ART[d.a](38)}</div><div><div class="nm">${esc(d.n)}</div><div class="src">${d.src} · 2분 전 확인</div></div></div>
+      <div class="pr num"><b>${won(d.p)}</b><s>${won(d.r)}</s></div>
+      <div class="delta"><b class="num">-${won(d.r-d.p)} 절약</b><span>${d.p<=d.lo?'90일 최저 갱신':'최저가 근접'}</span></div>
+      <div class="rng"><div class="rng-h"><span>90D RANGE</span><span>현재 위치 ${pos(d)}%</span></div><div class="bar"><i style="left:calc(${pos(d)}% - 1.5px)"></i></div><div class="rng-v num"><span>${won(d.lo)}</span><span>${won(d.hi)}</span></div></div>
+    </div>`).join('')}
+    <div style="height:90px"></div>`;
+  $('home3bar').innerHTML = `<div class="tabbar">${['HOME','RADAR','MAG','WATCH','ME'].map((t,i)=>`<div class="${i?'':'on'}">${tabIcons[i]}${t}</div>`).join('')}</div>`;
+}
+
+/* ───────── 매거진 원고 데이터 ───────── */
+const ART_LIST = [
+  { a:'mattress', cat:'침실', c:'#ffe7ec', t:'매트리스, 사이즈보다 먼저 볼 3가지', dek:'싱글이 78% 내린 지금, 사이즈만 보고 고르면 후회해요. 경도·두께·반품 조건부터 확인하세요.',
+    f:['면적(㎡)당 가격으로 사이즈별 실제 가격 비교','두께 25cm 이상 + 포켓스프링 여부 확인','90일 최저가 대비 5% 이내면 구매'],
+    spec:['1㎡당 가격','경도 · 두께','49,500원/㎡'],
+    cr:[['면적당 가격으로 비교하기','싱글 2.0㎡, 슈퍼싱글 2.2㎡, 퀸 3.0㎡. 총액이 아니라 면적당 가격으로 봐야 진짜 싼 구성이 보여요.'],['두께와 스프링 구조','25cm 미만은 2~3년 안에 꺼짐이 생기기 쉬워요. 독립 포켓스프링인지 꼭 확인하세요.'],['반품·체험 조건','100일 체험이나 무료 회수 조건이 있으면 실패 비용이 사실상 0원이에요.']],
+    offers:[['싱글 1000×2000',99000,459000,'49,500원/㎡'],['슈퍼싱글 1100×2000',386000,489000,'175,455원/㎡'],['퀸 1500×2000',509000,599000,'169,667원/㎡']] },
+  { a:'laptop', cat:'디지털', c:'#e9edff', t:'맥북 에어 M4, 어떤 구성이 가장 남는 장사일까', dek:'13형 256GB부터 15형 512GB까지. 같은 돈이면 저장공간과 메모리 중 무엇을 먼저 올려야 할까요.',
+    f:['메모리 16GB 이상은 기본, 저장공간은 512GB 권장','SSD 1GB당 가격으로 구성별 비교','공식가 대비 13% 이상 할인 시 구매'],
+    spec:['SSD 1GB당','메모리 · 화면','3,182원/GB'],
+    cr:[['메모리부터 확인','M4부터 기본 16GB. 영상 편집이 아니라면 24GB 업그레이드는 우선순위가 낮아요.'],['저장공간 단가','512GB 구성이 1GB당 가격은 더 싸요. 사진·영상이 많다면 512GB가 장기적으로 이득이에요.'],['화면 크기','15형은 문서 두 개를 나란히 띄우기 편해요. 들고 다니는 시간이 길면 13형.']],
+    offers:[['13형 16GB/256GB',1389000,1590000,'5,426원/GB'],['13형 16GB/512GB',1629000,1890000,'3,182원/GB'],['15형 24GB/512GB',2345410,2490000,'4,581원/GB']] },
+  { a:'water', cat:'식품', c:'#e2f1ff', t:'생수 묶음, 100ml당 41원 아래면 쟁이세요', dek:'2L와 500ml, 6병과 40병. 단위가격 하나로 정리한 생수 구매 공식.',
+    f:['100ml당 가격으로 묶음 비교','2L 대용량이 단가 최저, 휴대용만 500ml','100ml당 42원 이하면 즉시 구매'],
+    spec:['100ml당','용량 · 무라벨','41.3원'],
+    cr:[['단위가격이 전부','2L×12병은 100ml당 41.3원, 500ml×20병은 79원. 같은 물인데 두 배 가까이 차이 나요.'],['보관 공간','24L는 생각보다 커요. 현관·베란다 보관 공간을 먼저 확인하세요.'],['무라벨 여부','분리배출이 쉬워 수고가 줄어요. 같은 가격이면 무라벨.']],
+    offers:[['2L × 12병',9900,13800,'41.3원/100ml'],['2L × 6병',5490,6900,'45.8원/100ml'],['500ml × 40병',13900,19200,'69.5원/100ml']] },
+  { a:'fryer', cat:'주방', c:'#fff0e3', t:'에어프라이어, 바스켓형 vs 오븐형', dek:'통닭 한 마리를 넣을 수 있는지가 핵심이에요.', f:['용량 1L당 가격 비교','내부 코팅·세척 편의 확인','8만 원 아래 오븐형이면 구매'], spec:['1L당 가격','코팅 · 용량','6,658원/L'],
+    cr:[['용량','4인 가족 기준 10L 이상.'],['세척','분리형 트레이와 식세기 가능 여부.'],['소음·전력','1500W 전후가 무난해요.']], offers:[['오븐형 12L',79900,129000,'6,658원/L'],['바스켓형 5.5L',49900,69000,'9,073원/L'],['오븐형 16L',109000,159000,'6,813원/L']] },
+  { a:'rice', cat:'식품', c:'#fff8dc', t:'즉석밥, 개당 800원이 기준선', dek:'36개 묶음이 언제나 싼 건 아니에요.', f:['개당 가격(210g 기준) 비교','유통기한 6개월 이상','개당 800원 이하면 구매'], spec:['개당 가격','중량 · 기한','775원/개'],
+    cr:[['중량 통일','130g·210g·300g을 210g으로 환산해 비교.'],['유통기한','대량 구매는 기한 6개월 이상만.'],['쌀 원산지','국내산 단일미 여부 확인.']], offers:[['210g × 36개',27900,36900,'775원/개'],['210g × 24개',19900,25900,'829원/개'],['130g × 36개',22900,29900,'1,027원/210g']] },
+  { a:'towel', cat:'생활', c:'#e3f6ee', t:'키친타월, 롤 수보다 매수', dek:'"12롤"이라는 숫자에 속지 마세요.', f:['100매당 가격으로 비교','3겹·엠보싱 여부','100매당 660원 이하면 구매'], spec:['100매당','겹 · 매수','661원'],
+    cr:[['총 매수 계산','롤 수 × 롤당 매수로 총량부터.'],['두께','3겹이 사용량이 적어 결국 이득.'],['형광증백제','무형광 표기 확인.']], offers:[['150매 × 12롤',11900,16900,'661원/100매'],['120매 × 16롤',13900,18900,'724원/100매'],['200매 × 6롤',8900,11900,'742원/100매']] },
+  { a:'vacuum', cat:'가전', c:'#efe8ff', t:'무선청소기, 흡입력보다 배터리', dek:'숫자 경쟁보다 실제 청소 시간이 중요해요.', f:['사용 시간(분)당 가격 비교','교체형 배터리 여부','30만 원 이하 + 60분 이상이면 구매'], spec:['1분당 가격','배터리 · 무게','4,650원/분'],
+    cr:[['배터리','교체형이면 수명이 두 배.'],['무게','1.5kg 이하가 손목에 무리 없어요.'],['먼지통','원터치 비움 구조.']], offers:[['스틱 60분형',279000,399000,'4,650원/분'],['스틱 40분형',199000,289000,'4,975원/분'],['올인원 스테이션',459000,599000,'6,557원/분']] },
+  { a:'cola', cat:'음료', c:'#ffe4e4', t:'제로콜라, 캔과 페트의 가격 차', dek:'같은 맛, 다른 가격. 100ml 기준으로 다시 봐요.', f:['100ml당 가격으로 캔·페트 비교','유통기한 확인','100ml당 60원 이하면 구매'], spec:['100ml당','용기 · 용량','57.9원'],
+    cr:[['용량 환산','355ml 캔과 1.5L 페트를 100ml로 맞춰서.'],['보관','개봉 후 김빠짐을 생각하면 캔이 유리.'],['묶음 할인','24캔 이상에서 단가가 크게 떨어져요.']], offers:[['355ml × 24캔',19900,26400,'233원/캔'],['1.5L × 12병',10420,14400,'57.9원/100ml'],['500ml × 24병',17900,23900,'149원/병']] },
+];
+
+/* ═════════ 매거진 1 ═════════ */
+const mg = { m1:null, m2:null };
+function mag1(){
+  const el = $('mag1');
+  if (mg.m1 === null){
+    const cv = ART_LIST[0];
+    el.innerHTML = status() + `
+      <div class="hd"><h3>매거진</h3><span>매주 월요일 발행</span></div>
+      <button class="cover" data-m1="0"><small>이번 주 커버 · ${cv.cat}</small><h4>${esc(cv.t)}</h4><p>${esc(cv.dek)}</p><div class="art">${ART[cv.a](90)}</div></button>
+      <div class="lh">한 가지 상품만 깊게</div>
+      ${ART_LIST.slice(1,6).map((x,i)=>`<button class="item" data-m1="${i+1}"><div class="sq" style="background:${x.c}">${ART[x.a](52)}</div><div><small>${x.cat}</small><b>${esc(x.t)}</b><span>구매 기준 3가지 · 3분</span></div></button>`).join('')}
+      <div style="height:30px"></div>`;
+  } else {
+    const x = ART_LIST[mg.m1], o = x.offers[0];
+    el.innerHTML = status() + `
+      <div class="rd-top"><button class="back" data-m1back>${I.back}목록</button></div>
+      <div class="rd"><div class="rd-hero" style="background:${x.c}">${ART[x.a](130)}</div>
+      <h2>${esc(x.t)}</h2><p class="dek">${esc(x.dek)}</p>
+      <div class="crit">${x.cr.map((c,i)=>`<div class="cr"><div class="n num">${i+1}</div><div><b>${esc(c[0])}</b><p>${esc(c[1])}</p></div></div>`).join('')}</div>
+      <div class="pick"><small>에디터 추천 구성</small><div class="row"><b>${esc(o[0])}</b><span class="pr num"><em>${Math.round((1-o[1]/o[2])*100)}%</em>${won(o[1])}</span></div><button>최저가로 보러 가기</button></div></div>`;
+  }
+  el.scrollTop = 0;
+}
+/* ═════════ 매거진 2 ═════════ */
+function mag2(){
+  const el = $('mag2');
+  if (mg.m2 === null){
+    el.innerHTML = status('#1a1814') + `
+      <div class="mast"><div class="mast-top"><span>VOL.04 · 2027 JAN</span><span>₩ PRICE LEDGER</span></div>
+        <h3>Siren<i>pick</i></h3><p>사이렌픽 매거진 — 한 품목, 한 공식, 한 개의 최저가.</p></div>
+      <div class="toc">${ART_LIST.map((x,i)=>`<span class="${i?'':'on'}">ISSUE ${String(i+1).padStart(2,'0')}</span>`).join('')}</div>
+      ${ART_LIST.map((x,i)=>`<button class="iss" data-m2="${i}">
+        <div class="iss-h"><div class="no num"><small>ISSUE</small>${String(i+1).padStart(2,'0')}</div><div><h4>${esc(x.t)}</h4><p class="dek">${esc(x.dek)}</p></div></div>
+        <div class="formula"><div class="formula-h"><span>BUYING FORMULA</span><span>3 LINES</span></div><ol>${x.f.map(l=>`<li>${esc(l)}</li>`).join('')}</ol></div>
+        <div class="strip"><div><span>비교 단위</span><b>${esc(x.spec[0])}</b></div><div><span>핵심 체크</span><b>${esc(x.spec[1])}</b></div><div class="low"><span>실시간 최저가</span><b class="num">${esc(x.spec[2])}</b></div></div>
+      </button>`).join('')}
+      <div style="height:30px"></div>`;
+  } else {
+    const i = mg.m2, x = ART_LIST[i];
+    const bestIdx = 0;
+    el.innerHTML = status('#1a1814') + `
+      <div class="rd-top"><button class="back" data-m2back>${I.back}INDEX</button><span>ISSUE ${String(i+1).padStart(2,'0')} / 08</span></div>
+      <div class="rd"><div class="rd-kick">ISSUE ${String(i+1).padStart(2,'0')} · ${esc(x.cat)}</div>
+        <h2>${esc(x.t)}</h2>
+        <div class="byline">사이렌픽 가격 데스크 · 읽는 시간 3분 · 가격 실측 08:30</div>
+        <p class="lede">${esc(x.dek)} 아래 원장은 저희가 90일 동안 직접 기록한 가격을 기준으로 정리했어요.</p>
+        <div class="ledger"><div class="ledger-h"><span>EDITORIAL LEDGER</span><span>판정</span></div>
+          ${x.cr.map((c,k)=>`<div class="lg"><div class="k num">${['Ⅰ','Ⅱ','Ⅲ'][k]}</div><div><b>${esc(c[0])}</b><p>${esc(c[1])}</p><span class="verdict">${esc(x.f[k])}</span></div></div>`).join('')}
+        </div>
+        <div class="shelf-h"><b>LIVE DEAL SHELF · 단일 품목</b><span>● 2분 전 확인</span></div>
+        <div class="shelf">${x.offers.map((o,k)=>`<div class="sh ${k===bestIdx?'best':''}"><small>${k===bestIdx?'단가 1위':'OPTION '+(k+1)}</small><b>${esc(o[0])}</b><div class="p num"><em>-${Math.round((1-o[1]/o[2])*100)}%</em>${won(o[1])}</div><div class="u num">${esc(o[3])}</div><button>최저가 열기</button></div>`).join('')}</div>
+      </div>`;
+  }
+  el.scrollTop = 0;
+}
+
+/* ───────── 이벤트 ───────── */
+document.querySelector('.lab-tabs').addEventListener('click', e => {
+  const b = e.target.closest('[data-lab]'); if (!b) return;
+  document.querySelectorAll('.lab-tabs button').forEach(x => x.setAttribute('aria-selected', x === b));
+  ['pHome','pMag'].forEach(id => $(id).hidden = id !== b.dataset.lab);
+});
+$('mag1').addEventListener('click', e => {
+  const o = e.target.closest('[data-m1]'), bk = e.target.closest('[data-m1back]');
+  if (o){ mg.m1 = +o.dataset.m1; mag1(); } else if (bk){ mg.m1 = null; mag1(); }
+});
+$('mag2').addEventListener('click', e => {
+  const o = e.target.closest('[data-m2]'), bk = e.target.closest('[data-m2back]');
+  if (o){ mg.m2 = +o.dataset.m2; mag2(); } else if (bk){ mg.m2 = null; mag2(); }
+});
+home1(); home2(); home3(); mag1(); mag2();
+})();
+</script>
+</body>
+</html>
