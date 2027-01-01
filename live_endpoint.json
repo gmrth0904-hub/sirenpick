@@ -1,9 +1,9 @@
 {
   "ok": true,
-  "version": "1.4.7",
+  "version": "1.4.8",
   "url": "https://aim-sleeve-baltimore-christopher.trycloudflare.com",
-  "apk": "https://github.com/gmrth0904-hub/sirenpick/releases/download/v1.4.7/SirenDeal_v1.4.7.apk",
+  "apk": "https://github.com/gmrth0904-hub/sirenpick/releases/download/v1.4.8/SirenDeal_v1.4.8.apk",
   "ios_profile": "https://gmrth0904-hub.github.io/sirenpick/sirendeal_ios.mobileconfig",
   "go_bridge": "https://gmrth0904-hub.github.io/sirenpick/go/",
-  "updated_kst": "2027-01-02 00:06:07"
+  "updated_kst": "2027-01-02 07:01:55"
 }
