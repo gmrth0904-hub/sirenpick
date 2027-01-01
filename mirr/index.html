@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0A0A0E" id="metaThemeColor">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="미르 MIRR">
+  <meta name="description" content="사기 전에, 내 미르(MIRR)에게 먼저. 초실사 거울 피팅 · 사이버 옷장 · 룩 공유 SNS · 올리브영 뷰티 매칭 · 원클릭 실측 리셀">
+  <title>미르 MIRR V1.0 — 초실사 거울 피팅 &amp; 사이버 옷장</title>
+  <link rel="icon" type="image/png" href="./favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="mirr-shell" id="mirrApp">
+    <!-- HEADER -->
+    <header class="mirr-header">
+      <div class="brand-wrap">
+        <span class="brand-logo">MIRR</span>
+        <span class="brand-sub">미르 V1.0</span>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="pill-btn" id="btnRegionCycle" title="글로벌 리스크 정책 스위치 (KR/US/EU/JP)">
+          <span id="hdrRegionFlag">🇰🇷</span>
+          <span id="hdrRegionCode">KR</span>
+        </button>
+        <button type="button" class="pill-btn" id="btnThemeToggle" title="다크 오닉스 / 에디토리얼 아이보리 테마 전환">
+          <span id="hdrThemeIcon">☀️</span>
+          <span id="hdrThemeText">라이트</span>
+        </button>
+        <button type="button" class="pill-btn" id="btnOpenAlerts" title="선호 브랜드 신상 매칭 알림">
+          <span>🔔</span>
+          <span class="badge-dot" id="hdrAlertCount">3</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ===================================================================
+         TAB 1: 거울 (초실사 피팅 & 화보·스트릿 워킹 스튜디오)
+         =================================================================== -->
+    <section id="tab-mirror" class="tab-pane">
+      <!-- My MIRR Profile Strip -->
+      <div class="my-mirr-strip">
+        <div class="mirr-avatar-thumb" id="myMirrThumb" title="내 사진 로컬 프리뷰">MIRR</div>
+        <div class="mirr-strip-info">
+          <div class="mirr-strip-title">
+            <span>이게 내 미르(MIRR)야</span>
+            <span class="tag-chip gold" id="myMirrSeasonChip">가을 웜 딥</span>
+          </div>
+          <div class="mirr-strip-specs" id="myMirrSpecLine">
+            176cm · 69kg · 어깨 46.0cm · 가슴 97.0cm · 허리 79.0cm
+          </div>
+          <div style="font-size:10.5px;color:var(--ok);margin-top:2px;">
+            🔒 사진·체형 100% 기기 내 로컬 처리 (외부 무단 전송 0%)
+          </div>
+        </div>
+        <div class="mirr-strip-btns">
+          <button type="button" class="mini-btn gold" id="btnOpenProfileSheet">치수 편집</button>
+          <button type="button" class="mini-btn" id="btnUploadLocalPhoto">내 사진</button>
+          <input type="file" id="localPhotoInput" class="hide" accept="image/*">
+        </div>
+      </div>
+
+      <!-- Shopping Mall URL / Preset / Spec Table Quick Loader -->
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">쇼핑몰 링크 · 실측 즉시 입혀보기</span>
+          <button type="button" class="mini-btn" id="btnToggleSpecParser">실측표 붙여넣기 ▾</button>
+        </div>
+        <div class="input-row">
+          <input type="url" class="text-field" id="mallUrlInput" placeholder="무신사·29CM·W컨셉·쿠팡·자라 상품 링크 붙여넣기">
+          <button type="button" class="mini-btn gold" id="btnApplyUrl">입혀보기</button>
+        </div>
+        <div class="preset-scroller" id="presetScroller"></div>
+
+        <!-- Expandable Raw Garment Size Table Parser -->
+        <div id="specParserBox" class="hide" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line);">
+          <label class="field-label" for="rawSpecTextarea">쇼핑몰 상세페이지 사이즈표 그대로 붙여넣기 (행·열·줄글 자동 해석)</label>
+          <textarea id="rawSpecTextarea" class="text-field" rows="2" style="width:100%;margin-bottom:7px;">L: 총장 114 / 어깨 51 / 가슴 61 / 소매 63</textarea>
+          <div class="input-row" style="margin-bottom:0;">
+            <input type="text" class="text-field" id="customGarmentName" placeholder="상품명 (예: 커스텀 울 발마칸 코트)" value="직접 입력 발마칸 코트">
+            <button type="button" class="mini-btn gold" id="btnParseAndApply">실측 파싱·적용</button>
+          </div>
+          <div id="specParseFeedback" style="font-size:11.2px;color:var(--ok);margin-top:5px;"></div>
+        </div>
+      </div>
+
+      <!-- 3 Instant Studio Modes + Arch Mirror -->
+      <div class="mode-tabs" role="tablist" aria-label="스튜디오 모드 선택">
+        <button type="button" class="mode-tab active" data-studio-mode="compare">실사 거울 (B/A)</button>
+        <button type="button" class="mode-tab" data-studio-mode="magazine">매거진 화보 샷</button>
+        <button type="button" class="mode-tab" data-studio-mode="street">눈 오는 거리·360°</button>
+      </div>
+
+      <div class="arch-stage-wrap">
+        <div class="arch-mirror" id="archMirrorViewport">
+          <!-- Mode A: Before / After Interactive Comparison -->
+          <div id="studioCompareWrap" class="mirror-layer">
+            <canvas id="canvasBefore" class="mirror-canvas" width="540" height="720"></canvas>
+            <div class="mirror-after-clip" id="afterClipLayer">
+              <canvas id="canvasAfter" class="mirror-canvas" width="540" height="720"></canvas>
+            </div>
+            <div class="ba-divider" id="baDivider"><div class="ba-knob">‹ ›</div></div>
+            <input type="range" id="baSlider" class="ba-range-overlay" min="4" max="96" value="48" aria-label="원본과 미르 피팅 비교 슬라이더">
+            <span class="mirror-corner-tag left">원본 내 미르</span>
+            <span class="mirror-corner-tag right" id="afterCornerTag">입어 본 미르 (L)</span>
+          </div>
+
+          <!-- Mode B: Editorial Magazine Cover Canvas -->
+          <div id="studioMagazineWrap" class="mirror-layer hide">
+            <canvas id="canvasMagazine" class="mirror-canvas" width="720" height="960"></canvas>
+          </div>
+
+          <!-- Mode C: 60fps Snowy Seoul Street Walking + 360° + AR Glass HUD -->
+          <div id="studioStreetWrap" class="mirror-layer hide">
+            <canvas id="canvasStreet" class="mirror-canvas" width="540" height="720"></canvas>
+          </div>
+
+          <div class="mirror-top-pill" id="mirrorWatermarkPill">AI 가상 미르 생성 이미지 · 88점 게이트 통과</div>
+        </div>
+
+        <!-- Mode-Adaptive Controls Below Arch Mirror -->
+        <div class="mirror-controls-bar">
+          <div class="size-pills" id="sizePillContainer"></div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="mini-btn" id="btnToggleHeatmap">🔥 핏 텐션 히트맵 OFF</button>
+            <button type="button" class="mini-btn hide" id="btnSaveMagazinePng">📸 내 미르 화보 저장</button>
+            <button type="button" class="mini-btn hide" id="btnCycleBackdrop">🏛️ 배경 무드 전환</button>
+            <button type="button" class="mini-btn hide" id="btnToggleHud">👓 스마트안경 HUD OFF</button>
+          </div>
+        </div>
+
+        <!-- 360 Rotation Slider (Shown in Mode C) -->
+        <div id="street360Bar" class="card hide" style="margin-top:10px;padding:11px 13px;">
+          <div style="display:flex;justify-content:space-between;font-size:11.8px;margin-bottom:5px;">
+            <b>360° 드레이프 회전 &amp; 눈 오는 서울 워킹</b>
+            <span id="degReadout" style="color:var(--gold-light);font-weight:700;">0° 정면 워킹</span>
+          </div>
+          <input type="range" id="rot360Range" min="0" max="360" value="0" style="width:100%;accent-color:var(--gold);">
+        </div>
+      </div>
+
+      <!-- 100-Point Photorealism Judge (88-Point Pass Gate) + 2-Stage Cost Engine -->
+      <div class="card gold-edge">
+        <div class="card-head">
+          <span class="card-title">100점 실사 심판관 (88점 통과 게이트)</span>
+          <span class="tag-chip ok" id="rubricGateChip">94점 · 심사 통과</span>
+        </div>
+        <div class="judge-hero">
+          <div class="score-ring" id="rubricRing" style="--pct:94">
+            <div class="score-ring-inner">
+              <span class="score-ring-num" id="rubricTotalNum">94</span>
+              <span class="score-ring-cap">/ 100점</span>
+            </div>
+          </div>
+          <div style="flex:1;">
+            <div style="font-size:12.8px;font-weight:700;margin-bottom:4px;" id="rubricStageHeadline">
+              ⚡ 빠른 미리보기 0.02초 → 저장 시 초실사 HD 확정
+            </div>
+            <p style="font-size:11.6px;color:var(--text-sub);line-height:1.48;" id="rubricSubDesc">
+              88점 미만 시 다른 상용 허용 엔진(Apache-2.0)으로 즉시 재합성하며, 얼굴·손·배경은 원본 픽셀을 잠급니다.
+            </p>
+            <button type="button" class="mini-btn gold" id="btnConfirmHd" style="margin-top:6px;">✨ 초실사 HD 확정 심사 실행</button>
+          </div>
+        </div>
+        <div class="axis-list" id="rubricAxisBars"></div>
+      </div>
+
+      <!-- Real Math Fit Judge + Personal Color + Mood + Save to Wardrobe & Compliant Affiliate CTA -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title" id="activeGarmentTitle">무신사 스탠다드 캐시미어 발마칸 코트</div>
+            <div style="font-size:11.6px;color:var(--text-sub);" id="activeGarmentMeta">무신사 · 189,000원 · 추천 사이즈 L</div>
+          </div>
+          <span class="tag-chip gold" id="fitScoreBadge">핏 97점</span>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+          <span class="tag-chip ok" id="colorHarmonyBadge">가을 웜 딥 96점 · 베스트 궁합</span>
+          <span class="tag-chip" id="styleMoodBadge">콰이어트 럭셔리 · 미니멀 시티보이 테일러드 무드</span>
+        </div>
+
+        <p style="font-size:12.2px;color:var(--text);line-height:1.52;margin-bottom:6px;" id="fitSummaryText"></p>
+        <p style="font-size:11.4px;color:var(--text-sub);line-height:1.45;" id="honestyAppliedNote"></p>
+
+        <div class="zone-grid" id="fitZoneGrid"></div>
+
+        <div class="btn-grid-2" style="margin-top:11px;">
+          <button type="button" class="cta-btn outline" id="btnSaveToWardrobe">👕 산 옷으로 옷장 넣기</button>
+          <button type="button" class="cta-btn gold" id="btnOpenMallCta">🛍️ 판매처에서 보기</button>
+        </div>
+        <div class="disclosure-box" id="affiliateDisclosureBox"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TAB 2: 옷장 (사이버 옷장 & '오늘 뭐 입지?' 1초 AI 스타일리스트)
+         =================================================================== -->
+    <section id="tab-wardrobe" class="tab-pane hide">
+      <div class="sec-eyebrow">CYBER WARDROBE &amp; 1-SEC STYLIST</div>
+      <h1 class="sec-title">내 사이버 옷장 &amp; <em>오늘 뭐 입지?</em></h1>
+      <p class="sec-desc">기온·장소·내가 직접 고른 감정 무드를 조합해 100점 규칙 엔진이 0.01초 만에 상위 3개 풀코디를 내 미르에 입혀 줍니다.</p>
+
+      <!-- 1-Tap Today Stylist -->
+      <div class="card gold-edge">
+        <div class="card-head">
+          <span class="card-title">⚡ 오늘 뭐 입지? (100점 규칙 엔진)</span>
+          <span class="tag-chip ok">감정 자동추정 0% · EU AI Act 준수</span>
+        </div>
+
+        <div class="chip-group-label"><span>1. 오늘 날씨 · 일교차</span></div>
+        <div class="chip-row" id="weatherChips">
+          <button type="button" class="sel-chip active" data-weather="seoul_cold">서울 2°C · 일교차 11°C</button>
+          <button type="button" class="sel-chip" data-weather="mild_sunny">맑음 16°C · 봄가을</button>
+          <button type="button" class="sel-chip" data-weather="snow_minus">비·눈 -3°C · 한파</button>
+        </div>
+
+        <div class="chip-group-label"><span>2. 가는 장소</span></div>
+        <div class="chip-row" id="occasionChips">
+          <button type="button" class="sel-chip active" data-occasion="work">출근</button>
+          <button type="button" class="sel-chip" data-occasion="date">데이트·소개팅</button>
+          <button type="button" class="sel-chip" data-occasion="travel">여행</button>
+          <button type="button" class="sel-chip" data-occasion="sport">운동</button>
+          <button type="button" class="sel-chip" data-occasion="casual">집 근처</button>
+        </div>
+
+        <div class="chip-group-label">
+          <span>3. 오늘 나의 감정 · 무드 (100% 직접 선택)</span>
+        </div>
+        <div class="chip-row" id="moodChips">
+          <button type="button" class="sel-chip active" data-mood="calm">차분</button>
+          <button type="button" class="sel-chip" data-mood="confident">자신감</button>
+          <button type="button" class="sel-chip" data-mood="effortless">꾸안꾸</button>
+          <button type="button" class="sel-chip" data-mood="cozy">포근</button>
+        </div>
+
+        <div id="stylistTop3Container"></div>
+      </div>
+
+      <!-- Cost-Per-Wear & Gap Filling Insight -->
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">💡 착용당 단가(CPW) &amp; 빈칸 채우기 인사이트</span>
+          <span class="tag-chip gold" id="wardrobeCountChip">보유 10벌</span>
+        </div>
+        <div id="cpwInsightBox" style="font-size:12.2px;line-height:1.56;color:var(--text-sub);"></div>
+      </div>
+
+      <!-- Wardrobe Items List + Fast Add -->
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">보유 아이템 컬렉션</span>
+          <button type="button" class="mini-btn gold" id="btnOpenAddClothSheet">+ 빠른 옷 추가</button>
+        </div>
+        <div class="chip-row" id="wardrobeFilterChips">
+          <button type="button" class="sel-chip active" data-wfilter="all">전체</button>
+          <button type="button" class="sel-chip" data-wfilter="outer">겉옷</button>
+          <button type="button" class="sel-chip" data-wfilter="top">상의</button>
+          <button type="button" class="sel-chip" data-wfilter="bottom">하의</button>
+          <button type="button" class="sel-chip" data-wfilter="resale">1년 미착용·리셀추천</button>
+        </div>
+        <div class="wardrobe-grid" id="wardrobeGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TAB 3: 미르 룩 (SNS 룩북 피드 + 1초 입혀보기 + 브랜드 실측 정직도)
+         =================================================================== -->
+    <section id="tab-sns" class="tab-pane hide">
+      <div class="sec-eyebrow">MIRR LOOKBOOK &amp; SIZE HONESTY</div>
+      <h1 class="sec-title">얼굴 노출 없이 공유하는 <em>미르 룩</em></h1>
+      <p class="sec-desc">남의 룩을 내 미르 치수에 1초 만에 입혀보고, 집단지성 중앙값으로 브랜드 실측 오차(세탁 전·후)를 검증합니다.</p>
+
+      <!-- Brand New Drop Matching Banner -->
+      <div class="card gold-edge" style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+        <div>
+          <div style="font-size:12.8px;font-weight:700;">🔔 선호 브랜드 신상 출시 · 내 미르 궁합 95점</div>
+          <div style="font-size:11.3px;color:var(--text-sub);margin-top:2px;">(광고) 수신 동의 브랜드만 · 건강원본 광고 사용 0%</div>
+        </div>
+        <button type="button" class="mini-btn gold" id="btnOpenAlertsFromTab3">알림함 열기</button>
+      </div>
+
+      <!-- Brand Size Honesty Collective Intelligence Graph + 30s Review Form -->
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">📏 브랜드 실측 정직도 집단지성 (중앙값)</span>
+          <button type="button" class="mini-btn gold" id="btnToggleReviewForm">+ 30초 착샷 리뷰</button>
+        </div>
+        <p style="font-size:11.4px;color:var(--text-sub);margin-bottom:8px;">
+          장난 입력에 흔들리지 않는 <b>중앙값(Median)</b> 기준 · 세탁 전/후 수축 분리 집계
+        </p>
+
+        <!-- 30-Second MIRR Review Writer -->
+        <div id="reviewFormBox" class="hide" style="padding:12px;border-radius:14px;background:var(--surface-input);border:1px solid var(--line-gold);margin-bottom:10px;">
+          <div style="font-size:13px;font-weight:700;margin-bottom:8px;">✍️ 30초 미르 착샷 &amp; 실측 정직도 리뷰 등록</div>
+          <label class="field-label" for="revPresetSelect">리뷰할 상품 선택</label>
+          <select id="revPresetSelect" class="text-field" style="width:100%;margin-bottom:8px;"></select>
+
+          <div class="form-grid-2">
+            <div>
+              <span class="field-label">표기 실측 대비 체감</span>
+              <select id="revHonestyDir" class="text-field" style="width:100%;">
+                <option value="-1.2">표기보다 작음 (-1.2cm)</option>
+                <option value="0">표기와 같음 (0.0cm)</option>
+                <option value="1.2">표기보다 큼 (+1.2cm)</option>
+              </select>
+            </div>
+            <div>
+              <span class="field-label">세탁 여부 분리</span>
+              <select id="revWashState" class="text-field" style="width:100%;">
+                <option value="pre">세탁 전 (새 상품)</option>
+                <option value="post">세탁 후 (수축 반영)</option>
+              </select>
+            </div>
+          </div>
+          <input type="text" id="revCommentInput" class="text-field" style="width:100%;margin-bottom:8px;" placeholder="한 줄 착샷 코멘트 (체형은 170cm대 범위로 안전 표시됩니다)">
+          <button type="button" class="cta-btn gold" id="btnSubmitMirrReview">미르 착샷 피드 &amp; 정직도 그래프 반영</button>
+        </div>
+
+        <div id="honestyGraphList"></div>
+      </div>
+
+      <!-- Editorial 4:5 Lookbook Feed -->
+      <div id="snsFeedContainer"></div>
+    </section>
+
+    <!-- ===================================================================
+         TAB 4: 뷰티·체형 (올리브영 가상 메이크업 & 인바디·체중계 선택형 코칭)
+         =================================================================== -->
+    <section id="tab-beauty" class="tab-pane hide">
+      <div class="sec-eyebrow">K-BEAUTY MAKEUP &amp; SAFE BODY COACHING</div>
+      <h1 class="sec-title">올리브영 톤 매칭 &amp; <em>체형 긍정 코칭</em></h1>
+      <p class="sec-desc">내 퍼스널컬러와 오늘의 코디 무드에 맞춰 립·치크·쿠션을 미르 클로즈업에 발라보고, 안전 잠금이 완비된 선택형 체형 코칭을 경험하세요.</p>
+
+      <!-- Olive Young Virtual Makeup Studio -->
+      <div class="card gold-edge">
+        <div class="card-head">
+          <span class="card-title">💄 올리브영 퍼스널컬러 가상 메이크업</span>
+          <span class="tag-chip gold" id="beautySeasonBadge">가을 웜 딥</span>
+        </div>
+
+        <div class="chip-row" id="beautySeasonSwitch" style="margin-bottom:11px;">
+          <button type="button" class="sel-chip" data-bseason="spring">봄 웜</button>
+          <button type="button" class="sel-chip" data-bseason="summer">여름 쿨</button>
+          <button type="button" class="sel-chip active" data-bseason="autumn">가을 웜</button>
+          <button type="button" class="sel-chip" data-bseason="winter">겨울 쿨</button>
+        </div>
+
+        <div class="beauty-stage">
+          <div class="portrait-frame">
+            <canvas id="canvasBeautyPortrait" width="284" height="368" style="width:100%;height:100%;display:block;"></canvas>
+          </div>
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <span class="field-label">립 컬러 &amp; 텍스처</span>
+              <button type="button" class="mini-btn" id="btnToggleLipFinish" style="padding:3px 8px;font-size:10.5px;">글로우 ✨</button>
+            </div>
+            <div class="shade-dots" id="lipShadeDots"></div>
+
+            <span class="field-label">치크 블러셔</span>
+            <div class="shade-dots" id="cheekShadeDots"></div>
+
+            <span class="field-label">쿠션 · 베이스 호수</span>
+            <div class="shade-dots" id="cushionShadeDots"></div>
+          </div>
+        </div>
+
+        <div id="beautyProductCards" style="margin-top:11px;display:grid;gap:7px;"></div>
+        <div style="font-size:10.8px;color:var(--text-dim);margin-top:8px;">
+          ※ 화면 가상 발색과 실제 제품 발색은 조명·피부결에 따라 다를 수 있어요 (의학적 효능 표방 없음).
+        </div>
+      </div>
+
+      <!-- Body Timeline & Opt-In Positive Coaching with Automatic Safety Locks -->
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">⚖️ 체형 변화 트래킹 &amp; 선택형 긍정 코칭</span>
+          <span class="tag-chip ok" id="coachingStatusBadge">🔕 선택 안 함(기본)</span>
+        </div>
+
+        <div class="chip-group-label"><span>코칭 모드 직접 선택 (Opt-in 기본 꺼짐)</span></div>
+        <div class="chip-row" id="coachingModeChips" style="margin-bottom:10px;">
+          <button type="button" class="sel-chip active" data-cmode="none">선택 안 함(기본)</button>
+          <button type="button" class="sel-chip" data-cmode="line">라인 관리</button>
+          <button type="button" class="sel-chip" data-cmode="muscle">근성장</button>
+          <button type="button" class="sel-chip" data-cmode="comfort">숫자 숨김·편안한 핏</button>
+        </div>
+
+        <div class="chip-group-label"><span>데이터 출처 분리 ([실측 입력] vs [체중 기반 추정])</span></div>
+        <div class="chip-row" id="measureSourceChips" style="margin-bottom:10px;">
+          <button type="button" class="sel-chip active" data-msource="measured">📏 줄자 실측 입력 (단정 판정)</button>
+          <button type="button" class="sel-chip" data-msource="estimated">⚖️ 체중·인바디 추정 (확인 권유)</button>
+        </div>
+
+        <!-- Live Body Change & Safety Lock Simulator Controls -->
+        <div style="padding:11px;border-radius:14px;background:var(--surface-input);border:1px solid var(--line);margin-bottom:10px;">
+          <div style="display:flex;justify-content:space-between;font-size:11.8px;margin-bottom:6px;">
+            <span>현재 체중 · 허리 · 어깨 시뮬레이션</span>
+            <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;font-size:11px;color:var(--gold-light);">
+              <input type="checkbox" id="chkMinorTest" style="accent-color:var(--gold);">
+              청소년(만 14~18세) 보호잠금 테스트
+            </label>
+          </div>
+          <div class="form-grid-2" style="margin-bottom:4px;">
+            <div>
+              <label class="field-label">현재 체중: <b id="lblSimWeight">69.0kg</b> (BMI <span id="lblSimBmi">22.3</span>)</label>
+              <input type="range" id="rngSimWeight" min="48" max="98" step="0.5" value="69" style="width:100%;accent-color:var(--gold);">
+            </div>
+            <div>
+              <label class="field-label">현재 허리: <b id="lblSimWaist">79.0cm</b> / 어깨: <b id="lblSimShoulder">46.5cm</b></label>
+              <input type="range" id="rngSimWaist" min="64" max="98" step="0.5" value="79" style="width:100%;accent-color:var(--gold);">
+            </div>
+          </div>
+          <div>
+            <label class="field-label">어깨너비 변화 조절 (근성장 시연)</label>
+            <input type="range" id="rngSimShoulder" min="41" max="53" step="0.5" value="46.5" style="width:100%;accent-color:var(--gold);">
+          </div>
+        </div>
+
+        <!-- Coaching Output Banner -->
+        <div id="coachingMessageCard" style="padding:12px;border-radius:14px;border:1px solid var(--line-gold);background:var(--panel-2);margin-bottom:12px;"></div>
+
+        <!-- 3-Bucket Cyber Wardrobe Auto Re-Judge -->
+        <div style="font-size:13px;font-weight:700;margin-bottom:7px;">🔄 새 체형 기준 사이버 옷장 전체 자동 재판정</div>
+        <div id="wardrobeRejudgeBox" style="display:grid;gap:8px;"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TAB 5: 리셀·정책 (원클릭 실측 카드 리셀 & 글로벌 엑시트 아키텍처 보드)
+         =================================================================== -->
+    <section id="tab-resale" class="tab-pane hide">
+      <div class="sec-eyebrow">1-CLICK RESALE CARD &amp; GLOBAL EXIT ARCHITECTURE</div>
+      <h1 class="sec-title">원클릭 실측 리셀 &amp; <em>글로벌 정책 보드</em></h1>
+      <p class="sec-desc">줄자 없이 옷장 실측과 미르 착용 코멘트를 PNG 카드로 뽑아 당근·번장·KREAM에 붙여넣고, 4개국 법규 스위치와 원가 구조를 투명하게 확인합니다.</p>
+
+      <!-- One-Click Resale Card Generator -->
+      <div class="card gold-edge">
+        <div class="card-head">
+          <span class="card-title">🏷️ 원클릭 중고 리셀 실측 카드 생성기</span>
+          <span class="tag-chip gold">줄자 수작업 0초</span>
+        </div>
+
+        <label class="field-label" for="resaleItemSelect">옷장에서 판매할 옷 고르기</label>
+        <select id="resaleItemSelect" class="text-field" style="width:100%;margin-bottom:9px;"></select>
+
+        <div class="form-grid-2">
+          <div>
+            <label class="field-label" for="resaleBasisSelect">실측 치수 근거 표기</label>
+            <select id="resaleBasisSelect" class="text-field" style="width:100%;">
+              <option value="브랜드 공식 표기 실측">브랜드 공식 표기 실측</option>
+              <option value="미르 집단지성 오차 보정값">미르 집단지성 오차 보정값</option>
+              <option value="판매자 직접 줄자 실측">판매자 직접 줄자 실측</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="resaleWashSelect">세탁 · 보관 상태</label>
+            <select id="resaleWashSelect" class="text-field" style="width:100%;">
+              <option value="드라이클리닝 완료 · 오염 없음">드라이클리닝 완료</option>
+              <option value="세탁 전 (택 보관 신품급)">세탁 전 (신품급)</option>
+              <option value="울 전용 중성세탁 1회">중성세탁 1회 완료</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="resale-canvas-wrap">
+          <canvas id="canvasResaleCard" width="720" height="520"></canvas>
+        </div>
+
+        <div class="btn-grid-2" style="margin-bottom:9px;">
+          <button type="button" class="cta-btn outline" id="btnDownloadResalePng">📥 실측 카드 PNG 저장</button>
+          <button type="button" class="cta-btn gold" id="btnCopyResaleText">📋 당근·번장·크림 글 복사</button>
+        </div>
+
+        <label class="field-label" for="resaleListingText">자동 완성된 중고 판매글 (클릭 한 번에 복사 후 직접 붙여넣기 · 비공식 자동등록 매크로 0%)</label>
+        <textarea id="resaleListingText" class="text-field" rows="6" readonly style="width:100%;font-size:11.6px;line-height:1.48;"></textarea>
+      </div>
+
+      <!-- Global Risk Switch (KR / US / EU / JP) -->
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">🌍 글로벌 리스크 정책 스위치 (KR / US / EU / JP)</span>
+          <span class="tag-chip gold" id="tab5PolicyChip">🇰🇷 한국 KR</span>
+        </div>
+        <div class="chip-row" id="policyCountryButtons" style="margin-bottom:9px;">
+          <button type="button" class="sel-chip active" data-region="KR">🇰🇷 한국 KR (PIPA·공정위)</button>
+          <button type="button" class="sel-chip" data-region="US">🇺🇸 미국 US (BIPA·FTC)</button>
+          <button type="button" class="sel-chip" data-region="EU">🇪🇺 유럽 EU (GDPR·AI Act)</button>
+          <button type="button" class="sel-chip" data-region="JP">🇯🇵 일본 JP (APPI·경품표시)</button>
+        </div>
+        <div class="policy-table" id="policyDetailGrid"></div>
+      </div>
+
+      <!-- Apache-2.0 Clean License & 10-Round Cost Down (190 KRW -> 2.5 KRW) -->
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">🛡️ Apache-2.0 무오염 엔진 &amp; 10라운드 원가(190원→2.5원)</span>
+          <span class="tag-chip ok">M&amp;A 실사 무결점</span>
+        </div>
+        <p style="font-size:11.8px;color:var(--text-sub);line-height:1.52;margin-bottom:10px;">
+          <b>비상업 오염 차단:</b> <code style="color:var(--bad);">CatVTON · IDM-VTON · SMPL-X (CC-BY-NC)</code>는 상용 경로에서 100% 영구 배제하고, <b style="color:var(--ok);">Apache-2.0 상용 허용 모델(FASHN VTON 1.5 기반 자체 파이프라인)</b>과 2단계 캐시·증류로 화질 저하 없이 건당 원가를 <b>190원 → 2.54원(월 100만 건 기준, 98.7% 절감)</b>까지 낮췄습니다.
+        </p>
+
+        <div class="chip-row" id="costVolumeChips" style="margin-bottom:10px;">
+          <button type="button" class="sel-chip" data-vol="krw10k">월 1만 건 (11.5원)</button>
+          <button type="button" class="sel-chip" data-vol="krw100k">월 10만 건 (4.70원)</button>
+          <button type="button" class="sel-chip active" data-vol="krw1m">월 100만 건 (2.54원)</button>
+          <button type="button" class="sel-chip" data-vol="krw10m">월 1,000만 건 (1.61원)</button>
+        </div>
+        <div class="axis-list" id="costRoundBars"></div>
+
+        <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:11.5px;color:var(--text-sub);">안드로이드 APK · 아이폰 WebClip 설치 페이지</span>
+          <a href="./install.html" class="mini-btn gold" style="text-decoration:none;">📲 앱 설치 센터 열기</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- BOTTOM 5-TAB NAVIGATION -->
+  <nav class="mirr-bottom-nav" aria-label="하단 메인 탭">
+    <button type="button" class="nav-item active" data-tab="mirror">
+      <svg viewBox="0 0 24 24"><path d="M7 10a5 5 0 0 1 10 0v9a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-9Z"/><path d="M10 7.5 14 11.5"/></svg>
+      <span>거울</span>
+    </button>
+    <button type="button" class="nav-item" data-tab="wardrobe">
+      <svg viewBox="0 0 24 24"><path d="M12 4a2 2 0 0 1 2 2c0 1.2-2 2-2 3.2L4 15h16l-8-5.8"/><path d="M6 15v4a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-4"/></svg>
+      <span>옷장</span>
+    </button>
+    <button type="button" class="nav-item" data-tab="sns">
+      <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.5"/><circle cx="16.5" cy="7.5" r="0.8" fill="currentColor"/></svg>
+      <span>미르 룩</span>
+    </button>
+    <button type="button" class="nav-item" data-tab="beauty">
+      <svg viewBox="0 0 24 24"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3Z"/><path d="M18 16l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9.9-2.1Z"/></svg>
+      <span>뷰티·체형</span>
+    </button>
+    <button type="button" class="nav-item" data-tab="resale">
+      <svg viewBox="0 0 24 24"><path d="M12 3H5a2 2 0 0 0-2 2v7l9 9 9-9-9-9Z"/><circle cx="8" cy="8" r="1.3" fill="currentColor"/></svg>
+      <span>리셀·정책</span>
+    </button>
+  </nav>
+
+  <!-- MODAL 1: My MIRR Profile Quick Editor Sheet -->
+  <div class="scrim hide" id="sheetProfile" role="dialog" aria-modal="true">
+    <div class="sheet">
+      <div class="card-head">
+        <span class="card-title">✨ 내 미르(MIRR) 치수 · 퍼스널컬러 편집</span>
+        <button type="button" class="mini-btn" data-close-sheet="sheetProfile">닫기 ✕</button>
+      </div>
+      <div class="form-grid-2">
+        <div>
+          <label class="field-label" for="inpHeight">키 (cm)</label>
+          <input type="number" id="inpHeight" class="text-field" style="width:100%;" value="176" min="140" max="205">
+        </div>
+        <div>
+          <label class="field-label" for="inpWeight">체중 (kg)</label>
+          <input type="number" id="inpWeight" class="text-field" style="width:100%;" value="69" min="38" max="150">
+        </div>
+      </div>
+      <button type="button" class="mini-btn" id="btnAutoEstimateBody" style="width:100%;margin-bottom:10px;">📐 키·체중으로 평균 어깨·가슴·허리 자동 채우기</button>
+      <div class="form-grid-2">
+        <div>
+          <label class="field-label" for="inpShoulder">어깨너비 (cm)</label>
+          <input type="number" step="0.5" id="inpShoulder" class="text-field" style="width:100%;" value="46.0">
+        </div>
+        <div>
+          <label class="field-label" for="inpChest">가슴둘레 (cm)</label>
+          <input type="number" step="0.5" id="inpChest" class="text-field" style="width:100%;" value="97.0">
+        </div>
+        <div>
+          <label class="field-label" for="inpWaist">허리둘레 (cm)</label>
+          <input type="number" step="0.5" id="inpWaist" class="text-field" style="width:100%;" value="79.0">
+        </div>
+        <div>
+          <label class="field-label" for="inpFitPref">선호 핏 스타일</label>
+          <select id="inpFitPref" class="text-field" style="width:100%;">
+            <option value="0">슬림핏</option>
+            <option value="1">레귤러핏</option>
+            <option value="2" selected>세미오버</option>
+            <option value="3">오버핏</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-bottom:12px;">
+        <label class="field-label" for="inpSeason">퍼스널컬러 (사진 업로드 시 1차 자동 추정)</label>
+        <select id="inpSeason" class="text-field" style="width:100%;">
+          <option value="spring">봄 웜 라이트</option>
+          <option value="summer">여름 쿨 뮤트</option>
+          <option value="autumn" selected>가을 웜 딥</option>
+          <option value="winter">겨울 쿨 브라이트</option>
+        </select>
+      </div>
+      <button type="button" class="cta-btn gold" id="btnSaveProfile">내 미르에 즉시 반영</button>
+    </div>
+  </div>
+
+  <!-- MODAL 2: + Fast Add Garment to Cyber Wardrobe -->
+  <div class="scrim hide" id="sheetAddCloth" role="dialog" aria-modal="true">
+    <div class="sheet">
+      <div class="card-head">
+        <span class="card-title">👕 사이버 옷장 빠른 옷 추가</span>
+        <button type="button" class="mini-btn" data-close-sheet="sheetAddCloth">닫기 ✕</button>
+      </div>
+      <div style="margin-bottom:9px;">
+        <label class="field-label" for="addClothName">옷 이름</label>
+        <input type="text" id="addClothName" class="text-field" style="width:100%;" placeholder="예: 메종키츠네 폭스헤드 가디건 베이지">
+      </div>
+      <div class="form-grid-2">
+        <div>
+          <label class="field-label" for="addClothBrand">브랜드</label>
+          <input type="text" id="addClothBrand" class="text-field" style="width:100%;" value="메종키츠네">
+        </div>
+        <div>
+          <label class="field-label" for="addClothCat">카테고리</label>
+          <select id="addClothCat" class="text-field" style="width:100%;">
+            <option value="coat">코트 (겉옷)</option>
+            <option value="jacket">자켓·블레이저 (겉옷)</option>
+            <option value="knit" selected>니트·가디건 (상의)</option>
+            <option value="shirt">셔츠·티셔츠 (상의)</option>
+            <option value="pants">슬랙스·데님 (하의)</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="addClothPrice">구매가 (원)</label>
+          <input type="number" id="addClothPrice" class="text-field" style="width:100%;" value="175000">
+        </div>
+        <div>
+          <label class="field-label" for="addClothColor">대표 색상</label>
+          <input type="color" id="addClothColor" class="text-field" style="width:100%;height:41px;padding:4px;" value="#C8A97E">
+        </div>
+      </div>
+      <div style="margin-bottom:12px;">
+        <label class="field-label" for="addClothSpec">사이즈 및 단면 실측 (한 줄 파싱)</label>
+        <input type="text" id="addClothSpec" class="text-field" style="width:100%;" value="L: 총장 68 / 어깨 48 / 가슴 56 / 소매 61">
+      </div>
+      <button type="button" class="cta-btn gold" id="btnConfirmAddCloth">내 옷장에 저장하기</button>
+    </div>
+  </div>
+
+  <!-- MODAL 3: Brand New Drop Matching Notification Drawer -->
+  <div class="scrim hide" id="sheetAlerts" role="dialog" aria-modal="true">
+    <div class="sheet">
+      <div class="card-head">
+        <span class="card-title">🔔 좋아요 브랜드 신상 매칭 알림함</span>
+        <button type="button" class="mini-btn" data-close-sheet="sheetAlerts">닫기 ✕</button>
+      </div>
+      <p style="font-size:11.5px;color:var(--text-sub);line-height:1.5;margin-bottom:10px;">
+        수신 동의한 선호 브랜드에서 <b>내 미르 궁합 85점 이상(체형 핏 50 + 퍼스널컬러 30 + 취향 20)</b>인 신상만 도착해요. 광고비를 받고 점수를 조작하지 않으며 야간(21:00~08:00)에는 발송이 잠깁니다.
+      </p>
+      <div id="alertsDrawerList" style="display:grid;gap:9px;"></div>
+    </div>
+  </div>
+
+  <div class="toast hide" id="mirrToast" role="status"></div>
+
+  <script src="./mirr_engine.js"></script>
+  <script src="./mirr_app.js"></script>
+</body>
+</html>

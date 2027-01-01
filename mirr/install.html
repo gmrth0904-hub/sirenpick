@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0A0A0E">
+  <title>미르 MIRR V1.0 설치 센터 — Android APK · iPhone iOS · 실시간 웹</title>
+  <link rel="icon" type="image/png" href="./favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+  <style>
+    :root {
+      --bg: #0A0A0E;
+      --panel: #14141C;
+      --panel-2: #1B1B25;
+      --line: #2B2B38;
+      --gold: #D4B47A;
+      --gold-light: #ECD4A4;
+      --text: #F5F0E6;
+      --sub: #A59F93;
+      --ok: #7BD3A2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100dvh;
+      background: radial-gradient(960px 540px at 50% -100px, #251F2B 0%, var(--bg) 68%);
+      color: var(--text);
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      padding: 28px 18px 60px;
+    }
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+      align-items: start;
+    }
+    @media (max-width: 840px) {
+      .wrap { grid-template-columns: 1fr; }
+    }
+    .logo-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .logo-row img {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      border: 1.5px solid var(--gold);
+    }
+    .brand {
+      font-family: "Didot", Georgia, serif;
+      letter-spacing: 0.32em;
+      font-size: 26px;
+      color: var(--gold-light);
+    }
+    .ver {
+      display: inline-block;
+      font-size: 11.5px;
+      padding: 4px 10px;
+      border-radius: 99px;
+      border: 1px solid rgba(212, 180, 122, 0.45);
+      color: var(--gold-light);
+      margin-top: 3px;
+    }
+    h1 {
+      font-family: Georgia, "Malgun Gothic", serif;
+      font-size: 30px;
+      line-height: 1.32;
+      margin-bottom: 10px;
+    }
+    h1 em { font-style: normal; color: var(--gold-light); }
+    .lead {
+      font-size: 14.5px;
+      color: var(--sub);
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    .dl-card {
+      background: linear-gradient(180deg, var(--panel-2), var(--panel));
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .dl-card.primary {
+      border-color: rgba(212, 180, 122, 0.55);
+    }
+    .dl-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .dl-head b { font-size: 16px; }
+    .badge {
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: rgba(123, 211, 162, 0.14);
+      color: var(--ok);
+      border: 1px solid rgba(123, 211, 162, 0.35);
+      font-weight: 700;
+    }
+    .dl-desc {
+      font-size: 12.8px;
+      color: var(--sub);
+      line-height: 1.55;
+      margin-bottom: 13px;
+    }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 14.5px;
+      transition: transform 0.12s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn.gold {
+      background: linear-gradient(180deg, var(--gold-light), var(--gold));
+      color: #1B1307;
+    }
+    .btn.ghost {
+      background: #0E0E14;
+      color: var(--text);
+      border: 1px solid rgba(212, 180, 122, 0.45);
+      margin-top: 8px;
+    }
+    .phone-preview {
+      background: #08080C;
+      border: 2px solid var(--gold);
+      border-radius: 36px;
+      padding: 10px;
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.65);
+      max-width: 410px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .phone-preview iframe {
+      width: 100%;
+      height: 740px;
+      border: 0;
+      border-radius: 26px;
+      background: #0A0A0E;
+      display: block;
+    }
+    .steps {
+      font-size: 12px;
+      color: var(--sub);
+      line-height: 1.65;
+      margin-top: 10px;
+      padding-left: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div>
+      <div class="logo-row">
+        <img src="./apple-touch-icon.png" alt="미르 MIRR 아이콘">
+        <div>
+          <div class="brand">MIRR</div>
+          <span class="ver">미르 V1.0 Flagship · 외부 공개 배포본 (No-VPN)</span>
+        </div>
+      </div>
+
+      <h1>사기 전에, <em>거울 속 내 미르</em>에게 먼저.<br>1탭 모바일 설치 센터</h1>
+      <p class="lead">
+        별도 VPN·Tailscale 없이 전 세계 어디서나 바로 열리는 미르(MIRR) V1.0 공식 앱입니다.
+        초실사 거울 피팅 · 오늘 뭐 입지 1초 스타일리스트 · 미르 룩북 SNS · 올리브영 뷰티 매칭 · 원클릭 실측 리셀까지 한 번에 경험해 보세요.
+      </p>
+
+      <!-- 1. Android Signed APK -->
+      <div class="dl-card primary">
+        <div class="dl-head">
+          <b>🤖 Android 전용 설치 파일 (Signed APK)</b>
+          <span class="badge">v2+v3 정식 서명 · 뒤로가기 버퍼링 0%</span>
+        </div>
+        <p class="dl-desc">
+          갤럭시 등 안드로이드 스마트폰에서 버튼을 누르면 <code>MIRR_v1.0.0.apk</code>를 즉시 내려받아 독립 네이티브 앱(<code>미르 MIRR</code>)으로 설치합니다. 쇼핑몰 앱에서 '공유하기 → 미르 MIRR' 연동도 지원합니다.
+        </p>
+        <a class="btn gold" href="https://github.com/gmrth0904-hub/sirenpick/releases/download/mirr-v1.0.0/MIRR_v1.0.0.apk">
+          📥 Android APK 원탭 다운로드 (MIRR_v1.0.0.apk)
+        </a>
+      </div>
+
+      <!-- 2. iPhone iOS WebClip & Safari PWA -->
+      <div class="dl-card">
+        <div class="dl-head">
+          <b>🍎 iPhone (iOS) 독립 전체화면 앱 설치</b>
+          <span class="badge">WebClip 프로파일 + PWA</span>
+        </div>
+        <p class="dl-desc">
+          아이폰 Safari에서 주소창 없는 순정 전체화면 앱으로 홈 화면에 바로 설치할 수 있습니다.
+        </p>
+        <a class="btn gold" href="./mirr_ios.mobileconfig">
+          📲 방법 A: iPhone WebClip 프로파일 원탭 받기
+        </a>
+        <ol class="steps">
+          <li>위 버튼을 눌러 <b>프로파일 다운로드 허용</b>을 누른 뒤, 아이폰 <b>설정 → 프로파일이 다운로드됨 → 설치</b>를 누르면 홈 화면에 <b>미르 MIRR</b> 앱이 생성됩니다.</li>
+          <li><b>방법 B (더 간편한 Safari 기본 추가):</b> 아래 <b>웹앱 바로 열기</b>를 누른 뒤 Safari 하단 <b>공유(□↑) → 홈 화면에 추가</b>를 누르면 180×180 골드 아이콘으로 즉시 설치됩니다.</li>
+        </ol>
+      </div>
+
+      <!-- 3. Instant Web Launch -->
+      <div class="dl-card">
+        <div class="dl-head">
+          <b>🌐 설치 없이 브라우저에서 즉시 실행</b>
+          <span class="badge">&lt; 100ms 초고속 로딩</span>
+        </div>
+        <p class="dl-desc">외부 CDN 의존 0% 설계로 모바일·태블릿·PC 어디서든 버퍼링 없이 즉시 열립니다.</p>
+        <a class="btn ghost" href="./?web=1">🪞 미르 MIRR V1.0 라이브 웹앱 전체화면으로 열기 →</a>
+      </div>
+    </div>
+
+    <!-- Live Interactive Mobile App Preview -->
+    <div>
+      <div style="text-align:center;font-size:12px;color:var(--gold-light);font-weight:700;margin-bottom:8px;">
+        ▼ 실시간 작동 미리보기 (직접 터치·드래그 가능)
+      </div>
+      <div class="phone-preview">
+        <iframe src="./?preview=1" title="미르 MIRR V1.0 라이브 프리뷰"></iframe>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
