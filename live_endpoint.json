@@ -1,11 +1,11 @@
 {
   "ok": true,
-  "version": "1.4.0",
+  "version": "1.4.1",
   "url": "https://info-charging-describes-viewpicture.trycloudflare.com",
-  "apk": "https://github.com/gmrth0904-hub/sirenpick/releases/latest/download/SirenPick_v1.4.0.apk",
-  "ios_profile": "https://gmrth0904-hub.github.io/sirenpick/sirenpick_ios.mobileconfig",
+  "apk": "https://github.com/gmrth0904-hub/sirenpick/releases/download/v1.4.1/SirenDeal_v1.4.1.apk",
+  "ios_profile": "https://gmrth0904-hub.github.io/sirenpick/sirendeal_ios.mobileconfig",
   "option_drafts": "https://gmrth0904-hub.github.io/sirenpick/option_drafts.html",
   "design_drafts": "https://gmrth0904-hub.github.io/sirenpick/design_drafts.html",
   "go_bridge": "https://gmrth0904-hub.github.io/sirenpick/go/",
-  "updated_kst": "2027-01-01 08:59:40"
+  "updated_kst": "2027-01-01 10:12:57"
 }

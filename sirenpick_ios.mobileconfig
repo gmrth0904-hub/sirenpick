@@ -12,11 +12,11 @@
             <key>IsRemovable</key>
             <true/>
             <key>Label</key>
-            <string>사이렌픽</string>
+            <string>사이렌딜</string>
             <key>PayloadDescription</key>
-            <string>사이렌픽 실시간 핫딜 iOS 홈 화면 웹앱 아이콘</string>
+            <string>사이렌딜 실시간 핫딜 iOS 홈 화면 웹앱 아이콘</string>
             <key>PayloadDisplayName</key>
-            <string>사이렌픽 웹앱</string>
+            <string>사이렌딜 웹앱</string>
             <key>PayloadIdentifier</key>
             <string>com.sirenpick.ios.webclip.v140</string>
             <key>PayloadType</key>
@@ -32,13 +32,13 @@
         </dict>
     </array>
     <key>PayloadDescription</key>
-    <string>아이폰 홈 화면에 사이렌픽 전체화면 앱 아이콘을 추가합니다.</string>
+    <string>아이폰 홈 화면에 사이렌딜 전체화면 앱 아이콘을 추가합니다.</string>
     <key>PayloadDisplayName</key>
-    <string>사이렌픽 (SirenPick V1.4.0)</string>
+    <string>사이렌딜 (SirenDeal V1.4.1)</string>
     <key>PayloadIdentifier</key>
     <string>com.sirenpick.ios.profile.v140</string>
     <key>PayloadOrganization</key>
-    <string>SirenPick</string>
+    <string>SirenDeal</string>
     <key>PayloadRemovalDisallowed</key>
     <false/>
     <key>PayloadType</key>
