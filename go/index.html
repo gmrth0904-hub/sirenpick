@@ -9,7 +9,7 @@
   const p = new URLSearchParams(qs);
   const rawU = p.get('u') || '';
   const safeHost = /^https:\/\/([a-z0-9-]+\.)*(coupang\.com|coupa\.ng|naver\.com|naver\.me|gmarket\.co\.kr|11st\.co\.kr|linkprice\.com|lpweb\.kr|ohou\.se|toss\.im)(\/|$)/i;
-  const fallback = safeHost.test(rawU) ? rawU : 'https://prizes-toddler-thumb-whether.trycloudflare.com';
+  const fallback = safeHost.test(rawU) ? rawU : 'https://aim-sleeve-baltimore-christopher.trycloudflare.com';
   const ctrl = window.AbortController ? new AbortController() : null;
   const tmr = ctrl ? setTimeout(() => ctrl.abort(), 1600) : 0;
   fetch('../live_endpoint.json?t=' + Date.now(), ctrl ? {signal: ctrl.signal} : undefined)
