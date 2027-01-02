@@ -1,10 +1,10 @@
 {
   "ok": true,
-  "version": "1.5.0",
+  "version": "1.5.1",
   "apk_version": "1.4.9",
   "url": "https://flying-advisors-connecticut-bbs.trycloudflare.com",
   "apk": "https://github.com/gmrth0904-hub/sirenpick/releases/download/v1.4.9/SirenDeal_v1.4.9.apk",
   "ios_profile": "https://gmrth0904-hub.github.io/sirenpick/sirendeal_ios.mobileconfig",
   "go_bridge": "https://gmrth0904-hub.github.io/sirenpick/go/",
-  "updated_kst": "2027-01-02 10:38:27"
+  "updated_kst": "2027-01-02 14:54:38"
 }
