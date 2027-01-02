@@ -7,8 +7,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="사이렌딜">
-<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=149">
-<title>사이렌딜 V1.4.9 · 안드로이드 APK & 아이폰(iOS) 실시간 핫딜 앱</title>
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=150">
+<title>사이렌딜 V1.5.0 · 안드로이드 APK & 아이폰(iOS) 실시간 핫딜 앱</title>
 <style>
   *{box-sizing:border-box}
   body{margin:0;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Pretendard","Malgun Gothic",sans-serif;background:#f5f7fb;color:#111827;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px}
@@ -33,11 +33,11 @@
 </head>
 <body>
   <main class="card">
-    <img class="logo" src="./apple-touch-icon.png?v=149" width="64" height="64" alt="사이렌딜" style="background:none;object-fit:cover"><br>
-    <span class="ver">V1.4.9 최종 배포판 · 테일스케일/VPN 불필요</span>
-    <h1>사이렌딜 (SirenDeal) V1.4.9</h1>
+    <img class="logo" src="./apple-touch-icon.png?v=150" width="64" height="64" alt="사이렌딜" style="background:none;object-fit:cover"><br>
+    <span class="ver" id="verBadge">V1.5.0 최신 라이브 · 테일스케일/VPN 불필요</span>
+    <h1 id="appTitle">사이렌딜 (SirenDeal) V1.5.0</h1>
     <p>0누수 검수 기준 통과 진짜 핫딜만 실시간 포착 · 90일 실측 가격 그래프 · 0.00초 옵션별 최저가 비교</p>
-    <a class="btn apk" href="https://github.com/gmrth0904-hub/sirenpick/releases/download/v1.4.9/SirenDeal_v1.4.9.apk">🤖 안드로이드 앱(APK v1.4.9) 다운로드</a>
+    <a class="btn apk" id="apkBtn" href="https://github.com/gmrth0904-hub/sirenpick/releases/download/v1.4.9/SirenDeal_v1.4.9.apk">🤖 안드로이드 앱(APK v1.4.9 · 최신 V1.5.0 자동연동) 다운로드</a>
     <button type="button" class="btn ios" onclick="toggleIos()">🍎 아이폰(iOS) 홈 화면 앱으로 설치 / 열기</button>
     <div class="ios-sheet" id="iosBox">
       <b>🍎 아이폰 앱 설치 (2초 완료 · 주소창 없는 전체화면 앱)</b>
@@ -50,7 +50,7 @@
     </div>
     <a class="btn web" id="webBtn" href="https://flying-advisors-connecticut-bbs.trycloudflare.com">🌐 설치 없이 웹으로 바로 열기 (아이폰·PC·태블릿)</a>
     <div class="tips">
-      <b>안드로이드 안내:</b> APK 다운로드 후 <i>"출처를 알 수 없는 앱 허용 / 무시하고 설치"</i>를 누르면 바로 실행됩니다.<br>
+      <b>안드로이드 안내:</b> APK는 한 번만 설치하시면 서버가 <b>V1.5.0</b> 이상으로 업그레이드되어도 재설치 없이 자동으로 최신 화면이 열립니다.<br>
       <b>아이폰 안내:</b> 아이폰은 애플 정책상 APK 대신 <i>Safari 홈 화면에 추가(PWA)</i>로 네이티브 앱과 동일하게 작동합니다.
     </div>
   </main>
@@ -59,6 +59,17 @@
     if(/iPhone|iPad|iPod/i.test(navigator.userAgent||'')){document.getElementById('iosBox').classList.add('open')}
     const qs=new URLSearchParams(location.search);
     fetch('./live_endpoint.json?t=' + Date.now()).then(r => r.json()).then(d => {
+      if (d && d.version) {
+        document.title = '사이렌딜 V' + d.version + ' · 안드로이드 APK & 아이폰(iOS) 실시간 핫딜 앱';
+        const vb = document.getElementById('verBadge'); if (vb) vb.textContent = 'V' + d.version + ' 최신 라이브 · 테일스케일/VPN 불필요';
+        const ht = document.getElementById('appTitle'); if (ht) ht.textContent = '사이렌딜 (SirenDeal) V' + d.version;
+        const ab = document.getElementById('apkBtn');
+        if (ab && d.apk) {
+          ab.href = d.apk;
+          const av = d.apk_version || '1.4.9';
+          ab.textContent = '🤖 안드로이드 앱(APK v' + av + ' · 최신 V' + d.version + ' 자동연동) 다운로드';
+        }
+      }
       if (d && d.url) {
         document.getElementById('webBtn').href = d.url;
         document.getElementById('iosOpenBtn').href = d.url;
